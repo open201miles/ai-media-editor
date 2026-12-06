@@ -2,7 +2,7 @@
 
 **Last review:** 2026-11-14
 
-**Target repository:** `ellmos-ai/ai-media-editor`
+**Target repository:** `open201miles/ai-media-editor`
 
 **Status:** Release-Gates 1240–1245 grün (Belege in [`RELEASE_GATE.md`](RELEASE_GATE.md)); Release `v0.3.0` am 2026-11-14 freigegeben
 

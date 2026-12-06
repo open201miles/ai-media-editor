@@ -1,21 +1,21 @@
 <p align="center"><img src="assets/banner.svg" alt="ai-media-editor — स्थानीय वीडियो · ऑडियो · पॉडकास्ट" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="संस्करण 0.3.0"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI स्थिति: सफल"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="परीक्षण सफल"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="संस्करण 0.3.0"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI स्थिति: सफल"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="परीक्षण सफल"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="प्लेटफ़ॉर्म"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="गोपनीयता: डिफ़ॉल्ट रूप से स्थानीय; वैकल्पिक SSH STT"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="सुरक्षा: विशेषाधिकार उन्नयन नहीं"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="सुरक्षा SLA"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="प्लेटफ़ॉर्म"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="गोपनीयता: डिफ़ॉल्ट रूप से स्थानीय; वैकल्पिक SSH STT"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="सुरक्षा: विशेषाधिकार उन्नयन नहीं"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="सुरक्षा SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="कोड शैली: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="इकोसिस्टम: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="अम्ब्रेला संगठन: open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM उपयोग के लिए तैयार"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="स्तर 1 SBOM टेक्स्ट"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="श्रेय: NOTICE"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="अंतिम जाँच"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="अंतिम जाँच"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="लाइसेंस: MIT"></a>
 </p>
 
@@ -319,7 +319,7 @@ Halloween Window Projection उत्पादन पाइपलाइन (`T-2
 - **भेद्यता प्रतिक्रिया प्रतिबद्धता:**
   - **प्रारंभिक उत्तर SLA:** जमा की गई भेद्यता रिपोर्ट की पुष्टि 48 घंटे के भीतर।
   - **तकनीकी ट्रायेज SLA:** गंभीरता आकलन के साथ 5 कार्य-दिवस के भीतर।
-  - **रिपोर्टिंग माध्यम:** [GitHub Security Advisories](https://github.com/ellmos-ai/ai-media-editor/security/advisories) या सीधे `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` और `lukas@open-bricks.org` पर ईमेल करें।
+  - **रिपोर्टिंग माध्यम:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) या सीधे `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` और `lukas@open-bricks.org` पर ईमेल करें।
   - पूरी जानकारी के लिए [`SECURITY.md`](SECURITY.md) देखें।
 
 ---
@@ -331,12 +331,12 @@ Halloween Window Projection उत्पादन पाइपलाइन (`T-2
 
 | रिपॉज़िटरी | संगठन | क्षेत्र / उद्देश्य | इकोसिस्टम में परस्पर उपयोग |
 |---|---|---|---|
-| [`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | `ellmos-ai` | जनरेटिव स्टोरीबोर्ड और दृश्य निर्देशन | वीडियो उपयोग-मामलों के लिए दृश्य-क्रम बनाना |
+| [`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | `ellmos-ai` | जनरेटिव स्टोरीबोर्ड और दृश्य निर्देशन | वीडियो उपयोग-मामलों के लिए दृश्य-क्रम बनाना |
 | [`assistant-core`](https://github.com/ellmos-ai/assistant-core) | `ellmos-ai` | संवादात्मक पर्यवेक्षण और एजेंट रनटाइम | स्वायत्त मीडिया संपादन कार्यों का ऑर्केस्ट्रेशन |
-| [`decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | `ellmos-ai` | इंटरैक्टिव उपयोगकर्ता समीक्षा गेटवे | कट उम्मीदवारों और संपादन निर्णयों की समीक्षा |
-| [`lock-master`](https://github.com/ellmos-ai/lock-master) | `ellmos-ai` | त्रुटि होने पर डिफ़ॉल्ट रूप से अस्वीकार करने वाला बहु-एजेंट लॉकिंग फ़्रेमवर्क | परियोजना फ़ाइलों और रेंडर लॉक के समवर्ती उपयोग की रक्षा |
-| [`clutch`](https://github.com/ellmos-ai/clutch) | `ellmos-ai` | प्रक्रिया पर्यवेक्षक और कार्य शेड्यूलर | लंबे समय तक चलने वाले रेंडरिंग और STT कार्यों का पर्यवेक्षण |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | स्थानीय हार्डवेयर और क्षमताओं की खोज | GPU, CUDA और हार्डवेयर त्वरण का पता लगाना |
+| [`decision-clicker`](https://github.com/open201miles/decision-clicker) | `ellmos-ai` | इंटरैक्टिव उपयोगकर्ता समीक्षा गेटवे | कट उम्मीदवारों और संपादन निर्णयों की समीक्षा |
+| [`lock-master`](https://github.com/open201miles/lock-master) | `ellmos-ai` | त्रुटि होने पर डिफ़ॉल्ट रूप से अस्वीकार करने वाला बहु-एजेंट लॉकिंग फ़्रेमवर्क | परियोजना फ़ाइलों और रेंडर लॉक के समवर्ती उपयोग की रक्षा |
+| [`clutch`](https://github.com/open201miles/clutch) | `ellmos-ai` | प्रक्रिया पर्यवेक्षक और कार्य शेड्यूलर | लंबे समय तक चलने वाले रेंडरिंग और STT कार्यों का पर्यवेक्षण |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | स्थानीय हार्डवेयर और क्षमताओं की खोज | GPU, CUDA और हार्डवेयर त्वरण का पता लगाना |
 | [`roblox-studio-core`](https://github.com/ellmos-ai/roblox-studio-core) | `ellmos-ai` | बिना GUI वाला 3D स्टूडियो कैप्चर और स्वचालन | 3D दृश्य संपत्तियाँ और एनीमेशन फ़्रेम |
 | [`usb-podcast-studio`](https://github.com/entertain-and-more/usb-podcast-studio) | `entertain-and-more` | USB ऑडियो हार्डवेयर कैप्चर और प्रसारण | पॉडकास्ट मोड के लिए उच्च-निष्ठा रिकॉर्डिंग स्रोत |
 | [`BattleStage`](https://github.com/entertain-and-more/BattleStage) | `entertain-and-more` | सर्वर-नियंत्रित भौतिकी सिमुलेशन | गेम फ़ुटेज और रीप्ले वीडियो का प्रसंस्करण |
@@ -381,7 +381,7 @@ LLM क्रॉलर, कोड सहायक और स्वचालि�
 
 मुख्य खोज वाक्यांश:
 ```text
-ellmos-ai/ai-media-editor
+open201miles/ai-media-editor
 local AI media editor video podcast transcription
 agent driven video editor with local transcription
 Claude Code video podcast editor Hyperframes
@@ -473,7 +473,7 @@ ai-media-editor/                  (code/docs/projects)
 <a id="19-sister-project-clip-storyboard-director"></a>
 ## 19. संबद्ध परियोजना: `clip-storyboard-director`
 
-[`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) इस संपादक के
+[`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) इस संपादक के
 **मोंटाज संपादक** के लिए दो-एजेंट मीडिया उत्पादन मॉडल में **निर्देशक** की भूमिका निभाता है: यह पूर्व-उत्पादन संभालता है—
 स्क्रिप्ट को भागों में बाँटना, शॉट का समय-निर्धारण, CDP ब्राउज़र स्वचालन के माध्यम से AI वीडियो जनरेटर के लिए प्रॉम्प्ट तैयार करना,
 और 4D स्थिति-संरक्षण तथा निरंतरता बफ़र—और तैयार प्रारंभिक कट को
@@ -491,5 +491,5 @@ clip-director --version
 ```
 
 `clip-storyboard-director` पर भी इस परियोजना की तरह MIT लाइसेंस लागू है; इसके घटकों की सूची के लिए
-[`THIRD_PARTY_LICENSES.md`](https://github.com/ellmos-ai/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)
+[`THIRD_PARTY_LICENSES.md`](https://github.com/open201miles/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)
 देखें।

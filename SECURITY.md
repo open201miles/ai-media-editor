@@ -20,7 +20,7 @@ If you discover a potential security vulnerability in `ai-media-editor`, please 
 
 1. **Do not open a public issue.**
 2. **Preferred Method**: Use GitHub Private Vulnerability Reporting via
-   [Security Advisories](https://github.com/ellmos-ai/ai-media-editor/security/advisories) → *New draft security advisory*.
+   [Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) → *New draft security advisory*.
 3. **Alternative Method**: Contact the maintainers directly via email:
    - `security@open-bricks.org` (Umbrella organization security contact)
    - `security@ellmos.ai`
@@ -64,7 +64,7 @@ Wenn Sie eine Sicherheitslücke in `ai-media-editor` entdecken, melden Sie diese
 
 1. **Erstellen Sie kein öffentliches GitHub-Issue.**
 2. **Bevorzugter Weg**: Nutzen Sie die private Sicherheitsberatung auf GitHub via
-   [Security Advisories](https://github.com/ellmos-ai/ai-media-editor/security/advisories) → *New draft security advisory*.
+   [Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) → *New draft security advisory*.
 3. **Alternativer Weg**: Kontaktieren Sie uns direkt per E-Mail:
    - `security@open-bricks.org` (Sicherheitskontakt der Dachorganisation)
    - `security@ellmos.ai`

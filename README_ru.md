@@ -1,21 +1,21 @@
 <p align="center"><img src="assets/banner.svg" alt="ai-media-editor — видео, аудио и подкасты локально" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="Версия 0.3.0"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="Статус CI"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="Тесты пройдены"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="Версия 0.3.0"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="Статус CI"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="Тесты пройдены"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="Платформы"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="Конфиденциальность: локальная обработка по умолчанию; SSH STT необязателен"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="Безопасность: без повышения привилегий"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="SLA безопасности"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="Платформы"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="Конфиденциальность: локальная обработка по умолчанию; SSH STT необязателен"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="Безопасность: без повышения привилегий"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="SLA безопасности"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="Стиль кода: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="Экосистема: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="Организация верхнего уровня: open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="Готово для LLM"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="Текстовая SBOM уровня 1"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="Указание авторства: NOTICE"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Последняя проверка"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Последняя проверка"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Лицензия: MIT"></a>
 </p>
 
@@ -319,7 +319,7 @@ python -m ai_media_editor.tools.compose_music --selftest
 - **Обязательства по реагированию на уязвимости:**
   - **SLA первичного ответа:** подтверждение получения сообщения об уязвимости в течение 48 часов.
   - **SLA технического триажа:** в течение 5 рабочих дней с оценкой серьёзности.
-  - **Канал для сообщений:** [GitHub Security Advisories](https://github.com/ellmos-ai/ai-media-editor/security/advisories) или напрямую по адресам `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` и `lukas@open-bricks.org`.
+  - **Канал для сообщений:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) или напрямую по адресам `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` и `lukas@open-bricks.org`.
   - Полные сведения см. в [`SECURITY.md`](SECURITY.md).
 
 ---
@@ -331,12 +331,12 @@ python -m ai_media_editor.tools.compose_music --selftest
 
 | Репозиторий | Организация | Область / назначение | Взаимодействие в экосистеме |
 |---|---|---|---|
-| [`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | `ellmos-ai` | Генерация раскадровок и режиссура сцен | Создание последовательностей сцен для видеосценариев |
+| [`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | `ellmos-ai` | Генерация раскадровок и режиссура сцен | Создание последовательностей сцен для видеосценариев |
 | [`assistant-core`](https://github.com/ellmos-ai/assistant-core) | `ellmos-ai` | Разговорное управление и среда выполнения агентов | Оркестрация задач автономного монтажа медиа |
-| [`decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | `ellmos-ai` | Интерактивный шлюз проверки пользователем | Проверка кандидатов на монтаж и решений об изменениях |
-| [`lock-master`](https://github.com/ellmos-ai/lock-master) | `ellmos-ai` | Фреймворк блокировок для нескольких агентов с отказом при ошибке | Защита файлов проекта и блокировок рендеринга от конфликтов |
-| [`clutch`](https://github.com/ellmos-ai/clutch) | `ellmos-ai` | Супервизор процессов и планировщик задач | Управление длительными задачами рендеринга и STT |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Обнаружение локального оборудования и возможностей | Обнаружение GPU, CUDA и аппаратного ускорения |
+| [`decision-clicker`](https://github.com/open201miles/decision-clicker) | `ellmos-ai` | Интерактивный шлюз проверки пользователем | Проверка кандидатов на монтаж и решений об изменениях |
+| [`lock-master`](https://github.com/open201miles/lock-master) | `ellmos-ai` | Фреймворк блокировок для нескольких агентов с отказом при ошибке | Защита файлов проекта и блокировок рендеринга от конфликтов |
+| [`clutch`](https://github.com/open201miles/clutch) | `ellmos-ai` | Супервизор процессов и планировщик задач | Управление длительными задачами рендеринга и STT |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Обнаружение локального оборудования и возможностей | Обнаружение GPU, CUDA и аппаратного ускорения |
 | [`roblox-studio-core`](https://github.com/ellmos-ai/roblox-studio-core) | `ellmos-ai` | Захват и автоматизация 3D-студии без графического интерфейса | Создание визуальных 3D-материалов и кадров анимации |
 | [`usb-podcast-studio`](https://github.com/entertain-and-more/usb-podcast-studio) | `entertain-and-more` | Захват и трансляция звука с USB-оборудования | Источник высококачественной записи для режимов подкастинга |
 | [`BattleStage`](https://github.com/entertain-and-more/BattleStage) | `entertain-and-more` | Физическая симуляция под управлением сервера | Обработка игровых видеозаписей и повторов |
@@ -381,7 +381,7 @@ python editor.py modes
 
 Ключевые поисковые фразы:
 ```text
-ellmos-ai/ai-media-editor
+open201miles/ai-media-editor
 local AI media editor video podcast transcription
 agent driven video editor with local transcription
 Claude Code video podcast editor Hyperframes
@@ -473,7 +473,7 @@ ai-media-editor/                  (code/docs/projects)
 <a id="19-sister-project-clip-storyboard-director"></a>
 ## 19. Связанный проект: `clip-storyboard-director`
 
-[`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) — это
+[`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) — это
 **Режиссёр** для **Монтажёра** этого редактора в двухагентной модели производства медиа: проект отвечает за
 подготовку производства (разбор сценария, тайминг планов, создание запросов к генератору AI-видео с помощью автоматизации браузера CDP,
 буферы сохранения состояния 4D и непрерывности) и передаёт собранную черновую версию для
@@ -491,4 +491,4 @@ clip-director --version
 ```
 
 `clip-storyboard-director` распространяется по лицензии MIT, как и этот проект; список его компонентов приведён в
-[`THIRD_PARTY_LICENSES.md`](https://github.com/ellmos-ai/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md).
+[`THIRD_PARTY_LICENSES.md`](https://github.com/open201miles/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md).

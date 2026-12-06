@@ -3,7 +3,7 @@ ai-media-editor -- Marketing, Discoverability & Architecture Audit (Pfad A/B v0.
 ================================================================================
 Datum: 2026-09-21
 Status: ACTIVE / HARDENED (Pfad A Hygiene, CI Concurrency & Discoverability Verified)
-Repository: https://github.com/ellmos-ai/ai-media-editor
+Repository: https://github.com/open201miles/ai-media-editor
 Organization: ellmos-ai | Umbrella Ecosystem: open-bricks
 Canonical Clone: C:\_Local_DEV\repos\ai-media-editor
 Active Version: 0.2.3 (Version Freeze per T-20260920-167562623) | Language Stage: Core (DE + EN)
@@ -68,7 +68,7 @@ Key Value Proposition:
 3. HIGH-INTENT SEARCH PHRASES & DISCOVERABILITY KEYWORDS
 --------------------------------------------------------------------------------
 Primary Canonical Identifier:
-  ellmos-ai/ai-media-editor
+  open201miles/ai-media-editor
 
 English High-Intent Query Phrases:
 - local AI media editor video podcast transcription
@@ -114,12 +114,12 @@ German High-Intent Query Phrases:
 The project is deeply integrated into the open-bricks and ellmos-ai federated
 tool ecosystem:
 
-1.  ellmos-ai/clip-storyboard-director    -- Generative storyboard and scene director
+1.  open201miles/clip-storyboard-director    -- Generative storyboard and scene director
 2.  ellmos-ai/assistant-core              -- Conversational supervision and loop control
-3.  ellmos-ai/decision-clicker            -- Interactive user decision intake gateway
-4.  ellmos-ai/lock-master                 -- Fail-closed multi-agent locking framework
-5.  ellmos-ai/clutch                      -- Process supervisor and agent coordination
-6.  ellmos-ai/system-explorer             -- Local hardware and capability discovery
+3.  open201miles/decision-clicker            -- Interactive user decision intake gateway
+4.  open201miles/lock-master                 -- Fail-closed multi-agent locking framework
+5.  open201miles/clutch                      -- Process supervisor and agent coordination
+6.  open201miles/system-explorer             -- Local hardware and capability discovery
 7.  ellmos-ai/roblox-studio-core          -- Headless 3D studio capture and automation
 8.  entertain-and-more/usb-podcast-studio -- USB audio capture and podcast staging
 9.  entertain-and-more/BattleStage        -- Server-authoritative physics simulation
