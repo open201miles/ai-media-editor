@@ -51,7 +51,7 @@ def test_manifest_parity():
     assert data.get("schema") == "ellmos.module.v2"
     assert data.get("id") == "ai-media-editor"
     assert data.get("visibility") == "public"
-    assert "ellmos-ai/ai-media-editor" in data.get("source_of_truth", {}).get("repository", "")
+    assert "open201miles/ai-media-editor" in data.get("source_of_truth", {}).get("repository", "")
 
 
 def test_documentation_links_and_no_file_uris():
@@ -91,7 +91,7 @@ def test_llms_txt_integrity():
         )
     )
     assert "18-point navigation" in content or "navigation" in content
-    assert "ellmos-ai/ai-media-editor" in content
+    assert "open201miles/ai-media-editor" in content
     assert "open-bricks" in content
     assert "INV-LOCAL-01" in content
 
@@ -202,7 +202,7 @@ def test_security_policy_bilingual_parity():
     assert "48 hours" in content or "48 Stunden" in content
     assert "5 business days" in content or "5 Werktagen" in content
     assert "Local-First" in content or "local-first" in content.lower()
-    assert "https://github.com/ellmos-ai/ai-media-editor/security/advisories" in content
+    assert "https://github.com/open201miles/ai-media-editor/security/advisories" in content
 
 
 def test_gitignore_hygiene():

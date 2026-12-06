@@ -1,21 +1,21 @@
 <p align="center"><img src="assets/banner.svg" alt="ai-media-editor — 视频 · 音频 · 播客，本地处理" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="版本 0.3.0"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI 状态"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="测试通过"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="版本 0.3.0"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI 状态"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="测试通过"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="平台"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="隐私：默认本地优先；可选 SSH STT"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="安全：不提权运行"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="安全响应 SLA"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="平台"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="隐私：默认本地优先；可选 SSH STT"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="安全：不提权运行"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="安全响应 SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="代码风格：Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="生态：ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="伞形组织：open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM 就绪"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="一级 SBOM 文本清单"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="署名：NOTICE"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="最后检查"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="最后检查"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="许可证：MIT"></a>
 </p>
 
@@ -319,7 +319,7 @@ MIDI 导出可使用专业音源进行无损渲染：
 - **漏洞响应承诺：**
   - **初步响应 SLA：** 在 48 小时内确认收到已提交的漏洞报告。
   - **技术分诊 SLA：** 在 5 个工作日内进行严重性评估。
-  - **报告渠道：** [GitHub 安全公告](https://github.com/ellmos-ai/ai-media-editor/security/advisories)或直接发送邮件至 `security@open-bricks.org`、`security@ellmos.ai`、`support@lukasgeiger.com` 和 `lukas@open-bricks.org`。
+  - **报告渠道：** [GitHub 安全公告](https://github.com/open201miles/ai-media-editor/security/advisories)或直接发送邮件至 `security@open-bricks.org`、`security@ellmos.ai`、`support@lukasgeiger.com` 和 `lukas@open-bricks.org`。
   - 完整详情请参阅 [`SECURITY.md`](SECURITY.md)。
 
 ---
@@ -331,12 +331,12 @@ MIDI 导出可使用专业音源进行无损渲染：
 
 | 仓库 | 组织 | 领域 / 用途 | 生态互操作性 |
 |---|---|---|---|
-| [`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | `ellmos-ai` | 生成式分镜与场景导演 | 为视频用例生成场景序列 |
+| [`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | `ellmos-ai` | 生成式分镜与场景导演 | 为视频用例生成场景序列 |
 | [`assistant-core`](https://github.com/ellmos-ai/assistant-core) | `ellmos-ai` | 对话监管与智能体运行时 | 编排自主媒体编辑任务 |
-| [`decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | `ellmos-ai` | 交互式用户审核入口 | 审核候选剪辑与编辑决策 |
-| [`lock-master`](https://github.com/ellmos-ai/lock-master) | `ellmos-ai` | 故障时默认拒绝执行的多智能体锁定框架 | 保护并发项目文件和渲染锁 |
-| [`clutch`](https://github.com/ellmos-ai/clutch) | `ellmos-ai` | 进程监督器与任务调度器 | 监督长时间运行的渲染与 STT 作业 |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | 本地硬件与能力发现 | 检测 GPU、CUDA 和硬件加速 |
+| [`decision-clicker`](https://github.com/open201miles/decision-clicker) | `ellmos-ai` | 交互式用户审核入口 | 审核候选剪辑与编辑决策 |
+| [`lock-master`](https://github.com/open201miles/lock-master) | `ellmos-ai` | 故障时默认拒绝执行的多智能体锁定框架 | 保护并发项目文件和渲染锁 |
+| [`clutch`](https://github.com/open201miles/clutch) | `ellmos-ai` | 进程监督器与任务调度器 | 监督长时间运行的渲染与 STT 作业 |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | 本地硬件与能力发现 | 检测 GPU、CUDA 和硬件加速 |
 | [`roblox-studio-core`](https://github.com/ellmos-ai/roblox-studio-core) | `ellmos-ai` | 无头 3D 工作室捕获与自动化 | 创建 3D 视觉素材和动画帧 |
 | [`usb-podcast-studio`](https://github.com/entertain-and-more/usb-podcast-studio) | `entertain-and-more` | USB 音频硬件采集与广播 | 播客模式的高保真录音来源 |
 | [`BattleStage`](https://github.com/entertain-and-more/BattleStage) | `entertain-and-more` | 服务器权威物理模拟 | 处理游戏画面和回放视频 |
@@ -381,7 +381,7 @@ LLM 爬虫、代码助手和自动索引智能体可直接通过 [`llms.txt`](ll
 
 关键搜索短语：
 ```text
-ellmos-ai/ai-media-editor
+open201miles/ai-media-editor
 local AI media editor video podcast transcription
 agent driven video editor with local transcription
 Claude Code video podcast editor Hyperframes
@@ -473,7 +473,7 @@ ai-media-editor/                  (code/docs/projects)
 <a id="19-sister-project-clip-storyboard-director"></a>
 ## 19. 关联项目：`clip-storyboard-director`
 
-[`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) 在
+[`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) 在
 双智能体媒体制作模式中担任**导演**，与本编辑器的**剪辑器**角色相配合：它负责
 前期制作（剧本拆解、镜头时序、通过 CDP 浏览器自动化向 AI 视频生成器编写提示词、
 4D 持续性/连续性缓冲），并将组装好的粗剪交给
@@ -491,4 +491,4 @@ clip-director --version
 ```
 
 `clip-storyboard-director` 与本项目一样采用 MIT 许可证；其组件清单请参阅
-[`THIRD_PARTY_LICENSES.md`](https://github.com/ellmos-ai/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)。
+[`THIRD_PARTY_LICENSES.md`](https://github.com/open201miles/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)。

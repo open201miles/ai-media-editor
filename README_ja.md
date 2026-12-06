@@ -1,21 +1,21 @@
 <p align="center"><img src="assets/banner.svg" alt="ai-media-editor — 動画・音声・ポッドキャスト、ローカル処理" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="バージョン 0.3.0"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI 状態"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="テスト合格"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="バージョン 0.3.0"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI 状態"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="テスト合格"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="対応プラットフォーム"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="プライバシー：ローカル優先が既定、SSH STT は任意"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="セキュリティ：権限昇格なし"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="セキュリティ SLA"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="対応プラットフォーム"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="プライバシー：ローカル優先が既定、SSH STT は任意"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="セキュリティ：権限昇格なし"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="セキュリティ SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="コードスタイル：Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="エコシステム：ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="アンブレラ組織：open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM 対応"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="レベル1 SBOM テキスト版"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="帰属表示：NOTICE"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="最終確認日"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="最終確認日"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="ライセンス：MIT"></a>
 </p>
 
@@ -317,7 +317,7 @@ Halloween Window Projection の制作パイプライン（`T-20261025-256694132`
 - **脆弱性対応のコミットメント：**
   - **初回応答 SLA：** 提出された脆弱性報告の受領確認を48時間以内に行います。
   - **技術トリアージ SLA：** 深刻度の評価を含め、5営業日以内に対応します。
-  - **報告窓口：** [GitHub Security Advisories](https://github.com/ellmos-ai/ai-media-editor/security/advisories)、または `security@open-bricks.org`、`security@ellmos.ai`、`support@lukasgeiger.com`、`lukas@open-bricks.org` への直接メール。
+  - **報告窓口：** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories)、または `security@open-bricks.org`、`security@ellmos.ai`、`support@lukasgeiger.com`、`lukas@open-bricks.org` への直接メール。
   - 詳細は [`SECURITY.md`](SECURITY.md) を参照してください。
 
 ---
@@ -329,12 +329,12 @@ Halloween Window Projection の制作パイプライン（`T-20261025-256694132`
 
 | リポジトリ | 組織 | 分野／目的 | エコシステム連携 |
 |---|---|---|---|
-| [`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | `ellmos-ai` | 生成型ストーリーボードとシーン演出 | 動画ユースケース向けシーンシーケンスの生成 |
+| [`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | `ellmos-ai` | 生成型ストーリーボードとシーン演出 | 動画ユースケース向けシーンシーケンスの生成 |
 | [`assistant-core`](https://github.com/ellmos-ai/assistant-core) | `ellmos-ai` | 会話型の監督とエージェントランタイム | 自律型メディア編集タスクのオーケストレーション |
-| [`decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | `ellmos-ai` | 対話型ユーザーレビューゲートウェイ | カット候補と編集判断のレビュー |
-| [`lock-master`](https://github.com/ellmos-ai/lock-master) | `ellmos-ai` | 失敗時は既定で拒否するマルチエージェントロックフレームワーク | 競合するプロジェクトファイルとレンダーロックの保護 |
-| [`clutch`](https://github.com/ellmos-ai/clutch) | `ellmos-ai` | プロセス監督とタスクスケジューラー | 長時間のレンダリング／STT ジョブの監督 |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | ローカルハードウェアと性能の検出 | GPU、CUDA、ハードウェアアクセラレーションの検出 |
+| [`decision-clicker`](https://github.com/open201miles/decision-clicker) | `ellmos-ai` | 対話型ユーザーレビューゲートウェイ | カット候補と編集判断のレビュー |
+| [`lock-master`](https://github.com/open201miles/lock-master) | `ellmos-ai` | 失敗時は既定で拒否するマルチエージェントロックフレームワーク | 競合するプロジェクトファイルとレンダーロックの保護 |
+| [`clutch`](https://github.com/open201miles/clutch) | `ellmos-ai` | プロセス監督とタスクスケジューラー | 長時間のレンダリング／STT ジョブの監督 |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | ローカルハードウェアと性能の検出 | GPU、CUDA、ハードウェアアクセラレーションの検出 |
 | [`roblox-studio-core`](https://github.com/ellmos-ai/roblox-studio-core) | `ellmos-ai` | ヘッドレス 3D スタジオのキャプチャと自動化 | 3D ビジュアル素材とアニメーションフレームの作成 |
 | [`usb-podcast-studio`](https://github.com/entertain-and-more/usb-podcast-studio) | `entertain-and-more` | USB オーディオ機器の収録と配信 | ポッドキャストモード向けの高音質な録音ソース |
 | [`BattleStage`](https://github.com/entertain-and-more/BattleStage) | `entertain-and-more` | サーバー主導の物理シミュレーション | ゲーム映像やリプレイ動画の処理 |
@@ -379,7 +379,7 @@ LLM クローラー、コードアシスタント、自動インデックス作�
 
 主要な検索フレーズ：
 ```text
-ellmos-ai/ai-media-editor
+open201miles/ai-media-editor
 local AI media editor video podcast transcription
 agent driven video editor with local transcription
 Claude Code video podcast editor Hyperframes
@@ -471,7 +471,7 @@ ai-media-editor/                  (code/docs/projects)
 <a id="19-sister-project-clip-storyboard-director"></a>
 ## 19. 関連プロジェクト：`clip-storyboard-director`
 
-[`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) は、
+[`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) は、
 2エージェントのメディア制作モデルで、本エディターの**Cutter（編集担当）**に対する**Director（ディレクター）**を担います。
 プリプロダクション（脚本の分解、ショットのタイミング設定、CDP ブラウザー自動化による AI 動画生成プロンプト作成、
 4D の永続性／連続性バッファ）を処理し、組み立てたラフカットを
@@ -489,4 +489,4 @@ clip-director --version
 ```
 
 `clip-storyboard-director` は本プロジェクトと同じ MIT ライセンスです。コンポーネント一覧については、
-[`THIRD_PARTY_LICENSES.md`](https://github.com/ellmos-ai/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md) を参照してください。
+[`THIRD_PARTY_LICENSES.md`](https://github.com/open201miles/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md) を参照してください。

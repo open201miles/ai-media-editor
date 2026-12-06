@@ -1,11 +1,11 @@
 ## Last-checked: 2026-09-30
 
-# ellmos-ai/ai-media-editor
+# open201miles/ai-media-editor
 
 Local-first AI media editor for video, audio, and podcast workflows. Part of the `open-bricks` ecosystem.
 
 Canonical repository:
-https://github.com/ellmos-ai/ai-media-editor
+https://github.com/open201miles/ai-media-editor
 
 ## Summary
 
@@ -73,7 +73,7 @@ and reproducible audio/video artifacts.
 ## Search Phrases
 
 ```text
-ellmos-ai/ai-media-editor
+open201miles/ai-media-editor
 local AI media editor video podcast transcription
 agent driven video editor with local transcription
 Claude Code video podcast editor Hyperframes

@@ -1,5 +1,5 @@
 THIRD-PARTY LICENSES & LEVEL 1 SBOM NOTICE
-Project: ellmos-ai/ai-media-editor
+Project: open201miles/ai-media-editor
 Audited: 2026-11-14 (Audit-Historie: 2026-09-30, 2026-09-28, 2026-09-21, 2026-09-20, 2026-09-11)
 Repository Version: 0.3.0 (runtime locks measured, see section 3a)
 Repository License: MIT License (see LICENSE)

@@ -1,21 +1,21 @@
 <p align="center"><img src="assets/banner.svg" alt="ai-media-editor — vídeo · audio · pódcast, en local" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="Version 0.3.0"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="Estado de CI"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="Pruebas superadas"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="Version 0.3.0"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="Estado de CI"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="Pruebas superadas"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="Plataformas"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--por--defecto-success" alt="Privacidad: Local-First por defecto; STT SSH opcional"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="Seguridad: sin elevación"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="SLA de seguridad"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="Plataformas"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--por--defecto-success" alt="Privacidad: Local-First por defecto; STT SSH opcional"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="Seguridad: sin elevación"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="SLA de seguridad"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="Estilo de código: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="Ecosistema: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="Organización paraguas: open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="Listo para LLM"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="SBOM de nivel 1 en texto"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="Atribuciones: NOTICE"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Última revisión"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Última revisión"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licencia: MIT"></a>
 </p>
 
@@ -319,7 +319,7 @@ La arquitectura documenta 10 invariantes de ejecución; el comportamiento depend
 - **Compromiso de respuesta ante vulnerabilidades:**
   - **SLA de respuesta inicial:** Confirmación de recepción de informes de vulnerabilidad en un plazo de 48 horas.
   - **SLA de triaje técnico:** Evaluación de la gravedad en un plazo de 5 días laborables.
-  - **Canal de comunicación:** [GitHub Security Advisories](https://github.com/ellmos-ai/ai-media-editor/security/advisories) o correo directo a `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` y `lukas@open-bricks.org`.
+  - **Canal de comunicación:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) o correo directo a `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` y `lukas@open-bricks.org`.
   - Para más detalles, consulta [`SECURITY.md`](SECURITY.md).
 
 ---
@@ -331,12 +331,12 @@ La arquitectura documenta 10 invariantes de ejecución; el comportamiento depend
 
 | Repositorio | Organización | Dominio / finalidad | Interoperabilidad del ecosistema |
 |---|---|---|---|
-| [`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | `ellmos-ai` | Generación de storyboards y dirección de escenas | Generación de secuencias de escenas para casos de uso de vídeo |
+| [`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | `ellmos-ai` | Generación de storyboards y dirección de escenas | Generación de secuencias de escenas para casos de uso de vídeo |
 | [`assistant-core`](https://github.com/ellmos-ai/assistant-core) | `ellmos-ai` | Supervisión conversacional y entorno de ejecución de agentes | Orquestación de tareas autónomas de edición de medios |
-| [`decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | `ellmos-ai` | Pasarela interactiva de revisión por usuarios | Revisión de cortes candidatos y decisiones de edición |
-| [`lock-master`](https://github.com/ellmos-ai/lock-master) | `ellmos-ai` | Framework de bloqueo multiagente con cierre seguro ante fallos | Protección de archivos de proyecto y bloqueos de renderizado concurrentes |
-| [`clutch`](https://github.com/ellmos-ai/clutch) | `ellmos-ai` | Supervisor de procesos y planificador de tareas | Supervisión de tareas prolongadas de renderizado y STT |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Detección local de hardware y capacidades | Detección de GPU, CUDA y aceleración por hardware |
+| [`decision-clicker`](https://github.com/open201miles/decision-clicker) | `ellmos-ai` | Pasarela interactiva de revisión por usuarios | Revisión de cortes candidatos y decisiones de edición |
+| [`lock-master`](https://github.com/open201miles/lock-master) | `ellmos-ai` | Framework de bloqueo multiagente con cierre seguro ante fallos | Protección de archivos de proyecto y bloqueos de renderizado concurrentes |
+| [`clutch`](https://github.com/open201miles/clutch) | `ellmos-ai` | Supervisor de procesos y planificador de tareas | Supervisión de tareas prolongadas de renderizado y STT |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Detección local de hardware y capacidades | Detección de GPU, CUDA y aceleración por hardware |
 | [`roblox-studio-core`](https://github.com/ellmos-ai/roblox-studio-core) | `ellmos-ai` | Captura y automatización sin interfaz de un estudio 3D | Recursos visuales 3D y fotogramas de animación |
 | [`usb-podcast-studio`](https://github.com/entertain-and-more/usb-podcast-studio) | `entertain-and-more` | Captura y emisión con hardware de audio USB | Fuente de grabación de alta fidelidad para los modos de pódcast |
 | [`BattleStage`](https://github.com/entertain-and-more/BattleStage) | `entertain-and-more` | Simulación física con autoridad del servidor | Procesamiento de grabaciones y repeticiones de juego |
@@ -381,7 +381,7 @@ Los rastreadores LLM, asistentes de programación y agentes de indexación autom
 
 Frases clave de búsqueda:
 ```text
-ellmos-ai/ai-media-editor
+open201miles/ai-media-editor
 local AI media editor video podcast transcription
 agent driven video editor with local transcription
 Claude Code video podcast editor Hyperframes
@@ -473,7 +473,7 @@ Este software se ofrece gratuitamente bajo la Licencia MIT como software de cód
 <a id="19-sister-project-clip-storyboard-director"></a>
 ## 19. Proyecto hermano: `clip-storyboard-director`
 
-[`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) es el
+[`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) es el
 **Director** de la función de **Cutter** de este editor en un modelo de producción multimedia
 con dos agentes: se ocupa de la preproducción (desglose del guion, temporización de planos,
 indicaciones para el generador de vídeo con IA mediante automatización de navegador CDP,
@@ -493,5 +493,5 @@ clip-director --version
 ```
 
 `clip-storyboard-director` usa la licencia MIT, al igual que este proyecto; consulta su propio
-[`THIRD_PARTY_LICENSES.md`](https://github.com/ellmos-ai/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)
+[`THIRD_PARTY_LICENSES.md`](https://github.com/open201miles/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)
 para ver el inventario de componentes.

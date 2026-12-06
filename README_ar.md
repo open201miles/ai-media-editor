@@ -1,21 +1,21 @@
 <p align="center"><img src="assets/banner.svg" alt="ai-media-editor — محرر وسائط محلي بالذكاء الاصطناعي (فيديو · صوت · بودكاست)" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="الإصدار 0.3.0"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="حالة CI: ناجح"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="اجتازت الاختبارات"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="الإصدار 0.3.0"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="حالة CI: ناجح"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="اجتازت الاختبارات"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="المنصات"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="الخصوصية: المعالجة محلية افتراضياً؛ STT عبر SSH اختياري"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="الأمان: دون رفع للصلاحيات"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="اتفاقية مستوى خدمة الأمان"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="المنصات"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="الخصوصية: المعالجة محلية افتراضياً؛ STT عبر SSH اختياري"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="الأمان: دون رفع للصلاحيات"></a>
+  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="اتفاقية مستوى خدمة الأمان"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="تنسيق الشيفرة: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="النظام البيئي: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="المؤسسة الجامعة: open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="جاهز لاستخدام LLM"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="مرفق SBOM نصي من المستوى 1"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="الإسناد: NOTICE"></a>
-  <a href="https://github.com/ellmos-ai/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="تاريخ آخر مراجعة"></a>
+  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="تاريخ آخر مراجعة"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="الترخيص: MIT"></a>
 </p>
 
@@ -319,7 +319,7 @@ python -m ai_media_editor.tools.compose_music --selftest
 - **التزام الاستجابة للثغرات:**
   - **اتفاقية الاستجابة الأولية:** تأكيد استلام تقارير الثغرات المقدمة خلال 48 ساعة.
   - **اتفاقية الفرز الفني:** خلال 5 أيام عمل مع تقييم مستوى الخطورة.
-  - **قناة الإبلاغ:** [GitHub Security Advisories](https://github.com/ellmos-ai/ai-media-editor/security/advisories) أو مباشرةً عبر البريد إلى `security@open-bricks.org` و`security@ellmos.ai` و`support@lukasgeiger.com` و`lukas@open-bricks.org`.
+  - **قناة الإبلاغ:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) أو مباشرةً عبر البريد إلى `security@open-bricks.org` و`security@ellmos.ai` و`support@lukasgeiger.com` و`lukas@open-bricks.org`.
   - للتفاصيل الكاملة، راجع [`SECURITY.md`](SECURITY.md).
 
 ---
@@ -331,12 +331,12 @@ python -m ai_media_editor.tools.compose_music --selftest
 
 | المستودع | المؤسسة | المجال / الغرض | التكامل ضمن النظام البيئي |
 |---|---|---|---|
-| [`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) | `ellmos-ai` | إنشاء لوحات قصصية وتوجيه المشاهد | إنشاء تسلسل المشاهد لحالات استخدام الفيديو |
+| [`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) | `ellmos-ai` | إنشاء لوحات قصصية وتوجيه المشاهد | إنشاء تسلسل المشاهد لحالات استخدام الفيديو |
 | [`assistant-core`](https://github.com/ellmos-ai/assistant-core) | `ellmos-ai` | الإشراف الحواري وبيئة تشغيل الوكلاء | تنسيق مهام تحرير الوسائط المستقلة |
-| [`decision-clicker`](https://github.com/ellmos-ai/decision-clicker) | `ellmos-ai` | بوابة تفاعلية لمراجعة المستخدم | مراجعة القصات المقترحة وقرارات التحرير |
-| [`lock-master`](https://github.com/ellmos-ai/lock-master) | `ellmos-ai` | إطار أقفال متعدد الوكلاء يرفض افتراضياً عند الفشل | حماية ملفات المشاريع وأقفال التصيير من تعارضات التزامن |
-| [`clutch`](https://github.com/ellmos-ai/clutch) | `ellmos-ai` | مشرف عمليات ومجدول مهام | الإشراف على مهام التصيير وSTT طويلة الأمد |
-| [`system-explorer`](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | اكتشاف العتاد والقدرات المحلية | كشف GPU وCUDA والتسريع العتادي |
+| [`decision-clicker`](https://github.com/open201miles/decision-clicker) | `ellmos-ai` | بوابة تفاعلية لمراجعة المستخدم | مراجعة القصات المقترحة وقرارات التحرير |
+| [`lock-master`](https://github.com/open201miles/lock-master) | `ellmos-ai` | إطار أقفال متعدد الوكلاء يرفض افتراضياً عند الفشل | حماية ملفات المشاريع وأقفال التصيير من تعارضات التزامن |
+| [`clutch`](https://github.com/open201miles/clutch) | `ellmos-ai` | مشرف عمليات ومجدول مهام | الإشراف على مهام التصيير وSTT طويلة الأمد |
+| [`system-explorer`](https://github.com/open201miles/system-explorer) | `ellmos-ai` | اكتشاف العتاد والقدرات المحلية | كشف GPU وCUDA والتسريع العتادي |
 | [`roblox-studio-core`](https://github.com/ellmos-ai/roblox-studio-core) | `ellmos-ai` | التقاط استوديو ثلاثي الأبعاد وأتمتته دون واجهة رسومية | أصول بصرية ثلاثية الأبعاد وإطارات رسوم متحركة |
 | [`usb-podcast-studio`](https://github.com/entertain-and-more/usb-podcast-studio) | `entertain-and-more` | التقاط الصوت وبثه من عتاد USB | مصدر تسجيل عالي الدقة لأوضاع البودكاست |
 | [`BattleStage`](https://github.com/entertain-and-more/BattleStage) | `entertain-and-more` | محاكاة فيزيائية يتحكم فيها الخادم | معالجة لقطات الألعاب وفيديو الإعادات |
@@ -381,7 +381,7 @@ python editor.py modes
 
 عبارات البحث الأساسية:
 ```text
-ellmos-ai/ai-media-editor
+open201miles/ai-media-editor
 local AI media editor video podcast transcription
 agent driven video editor with local transcription
 Claude Code video podcast editor Hyperframes
@@ -473,7 +473,7 @@ ai-media-editor/                  (code/docs/projects)
 <a id="19-sister-project-clip-storyboard-director"></a>
 ## 19. المشروع الشقيق: `clip-storyboard-director`
 
-[`clip-storyboard-director`](https://github.com/ellmos-ai/clip-storyboard-director) هو
+[`clip-storyboard-director`](https://github.com/open201miles/clip-storyboard-director) هو
 المخرج المقابل للمونتير في هذا المحرر ضمن نموذج إنتاج إعلامي من وكيلين؛ ويتولى
 مرحلة ما قبل الإنتاج (تفكيك النص إلى مشاهد، وتوقيت اللقطات، وصياغة مطالبات مولّد الفيديو بالذكاء الاصطناعي عبر أتمتة متصفح CDP،
 ومخازن حفظ الحالة والاستمرارية رباعية الأبعاد)، ثم يسلّم نسخة مونتاج أولية مجمّعة
@@ -491,5 +491,5 @@ clip-director --version
 ```
 
 يحمل `clip-storyboard-director` ترخيص MIT نفسه لهذا المشروع؛ راجع قائمته الخاصة بالمكونات في
-[`THIRD_PARTY_LICENSES.md`](https://github.com/ellmos-ai/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)
+[`THIRD_PARTY_LICENSES.md`](https://github.com/open201miles/clip-storyboard-director/blob/main/THIRD_PARTY_LICENSES.md)
 للاطلاع على قائمة مكوناته.

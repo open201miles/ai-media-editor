@@ -1,6 +1,6 @@
 # Third-Party Licenses / Drittanbieter-Lizenzen
 
-Stand: 2026-11-14 (Audit-Historie: 2026-09-30, 2026-09-28, 2026-09-21, 2026-09-20, 2026-09-11) | Version: 0.3.0 (Runtime-Locks gemessen, siehe „Runtime Lock Inventory 0.3.0“) | Repository: [ellmos-ai/ai-media-editor](https://github.com/ellmos-ai/ai-media-editor)
+Stand: 2026-11-14 (Audit-Historie: 2026-09-30, 2026-09-28, 2026-09-21, 2026-09-20, 2026-09-11) | Version: 0.3.0 (Runtime-Locks gemessen, siehe „Runtime Lock Inventory 0.3.0“) | Repository: [open201miles/ai-media-editor](https://github.com/open201miles/ai-media-editor)
 
 This document provides a comprehensive Level 1 Software Bill of Materials (SBOM) and audit inventory of third-party open-source components, runtimes, and libraries utilized or integrated by `ai-media-editor`. A machine- and terminal-readable plain-text version is available at [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt).
 
@@ -40,7 +40,7 @@ This document provides a comprehensive Level 1 Software Bill of Materials (SBOM)
 | **pytest / pytest-asyncio** | >=8.0.0 | MIT | `INV-PARITY-07`, `INV-DOCS-09` | Automated regression and contract test gates | https://github.com/pytest-dev/pytest |
 | **Ruff** | >=0.5.0 | MIT / Apache-2.0 | `INV-DOCS-09`, `INV-PARITY-07` | Static analysis, code formatting, export linting | https://github.com/astral-sh/ruff |
 | **setuptools** | >=77.0 | MIT | `INV-RUNAS-02`, `INV-DOCS-09` | Standard PEP 517 / PEP 621 packaging metadata | https://github.com/pypa/setuptools |
-| **clip-storyboard-director** (`[storyboard]` extra) | Pinned commit `efd7159` | MIT | N/A (optional companion, not a runtime invariant) | Separate installable "Director" package; `ai-media-editor` runs fully without it | https://github.com/ellmos-ai/clip-storyboard-director |
+| **clip-storyboard-director** (`[storyboard]` extra) | Pinned commit `efd7159` | MIT | N/A (optional companion, not a runtime invariant) | Separate installable "Director" package; `ai-media-editor` runs fully without it | https://github.com/open201miles/clip-storyboard-director |
 
 ---
 

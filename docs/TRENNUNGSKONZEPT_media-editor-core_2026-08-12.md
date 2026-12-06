@@ -36,7 +36,7 @@ kein Abriss.
 - Modul-ID im Katalog: `media-editor-core` (Kategorie-Vorschlag: `domains`,
   alternativ `tools` — Entscheid beim Katalog-Eigentümer).
 - Python-Paket: `media_editor_core`; Repo-Frage offen: eigenes Repo vs.
-  Unterpaket im bestehenden `ellmos-ai/ai-media-editor` (Empfehlung:
+  Unterpaket im bestehenden `open201miles/ai-media-editor` (Empfehlung:
   zunächst **Unterpaket + eigenes Modulmanifest**, kein Repo-Split — kleinster
   reversibler Schritt, Plan-D-konform).
 
