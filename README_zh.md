@@ -31,7 +31,7 @@
 | 02 | [可视化架构流程图](#architecture-flowchart) | 从原始媒体接收至确定性导出的五层系统拓扑图 |
 | 03 | [端到端执行生命周期时序](#end-to-end-execution-lifecycle-sequence) | 展示预检、STT、帧缩略图总览和剪辑执行的时序图 |
 | 04 | [目标用户画像与可发现性](#marketing--target-personas) | 4 个核心用户画像（`[PERSONA-01]`–`[PERSONA-04]`）及高意图 SEO 搜索词 |
-| 05 | [特性一览](#comparative-matrix-vs-alternatives) | |
+| 05 | [特性一览](#comparative-matrix-vs-alternatives) | 10 个维度 |
 | 06 | [8 个生产用例](#the-8-usecases) | 音频、视频、讲解视频和广告工作流的完整矩阵 |
 | 07 | [入门与设置](#getting-started--setup) | 前置条件、`<TOOLS_ROOT>` 配置和环境初始化 |
 | 08 | [CLI 参考与命令](#cli-reference--commands) | `doctor`、`modes`、`prepare` 和 `frames` 的分步 CLI 命令 |
@@ -311,7 +311,7 @@ MIDI 导出可使用专业音源进行无损渲染：
 
 - **默认本地处理：** 本地 STT 是默认方式，但模型加载并未被强制限制为离线。选择 `compute.prefer=mac` 时，会将完整的输入媒体文件副本发送到配置的 SSH 主机；任何已配置的 HF Token 也会一并发送。
 - **敏感媒体处理：** `prepare` 会保留输入路径中的原始录音，并将副本放入 `projects/<name>/`。临时音频可能位于操作系统临时目录。远程模式会在配置的 SSH `workdir` 中存放工作副本；会在 `finally` 块中尝试清理，但不验证是否成功。
-- **漏洞响应承诺：**
+- **漏洞响应目标：**
   - **初步响应 SLA：** 在 48 小时内确认收到已提交的漏洞报告。
   - **技术分诊 SLA：** 在 5 个工作日内进行严重性评估。
   - **报告渠道：** [GitHub 安全公告](https://github.com/open201miles/ai-media-editor/security/advisories)或直接发送邮件至 `kontakt@lukas-geiger-ai.de`。

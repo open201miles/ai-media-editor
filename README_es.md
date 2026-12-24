@@ -31,7 +31,7 @@
 | 02 | [Diagrama visual de arquitectura](#architecture-flowchart) | Diagrama de topología en 5 capas, desde la entrada de medios sin procesar hasta la exportación determinista |
 | 03 | [Secuencia del ciclo de ejecución de extremo a extremo](#end-to-end-execution-lifecycle-sequence) | Diagrama de secuencia con el preflight, STT, las hojas de contacto de fotogramas y la ejecución de cortes |
 | 04 | [Perfiles objetivo y visibilidad](#marketing--target-personas) | 4 perfiles de usuario principales (`[PERSONA-01]`–`[PERSONA-04]`) y búsquedas SEO de alta intención |
-| 05 | [Características de un vistazo](#comparative-matrix-vs-alternatives) | Matriz de funciones de 10 dimensiones frente a SaaS en la nube, NLE completos, CLI sin procesar y API alojadas |
+| 05 | [Características de un vistazo](#comparative-matrix-vs-alternatives) | 10 dimensiones |
 | 06 | [Los 8 casos de uso de producción](#the-8-usecases) | Matriz completa de flujos de trabajo de audio, vídeo, vídeos explicativos y publicidad |
 | 07 | [Primeros pasos y configuración](#getting-started--setup) | Requisitos previos, configuración de `<TOOLS_ROOT>` e inicialización del entorno |
 | 08 | [Referencia y comandos de CLI](#cli-reference--commands) | Comandos de CLI paso a paso para `doctor`, `modes`, `prepare` y `frames` |
@@ -311,7 +311,7 @@ La arquitectura documenta 10 invariantes de ejecución; el comportamiento depend
 
 - **Procesamiento Local-First:** El STT local es el modo predeterminado, pero el código no fuerza la carga de modelos exclusivamente sin conexión. Con `compute.prefer=mac`, se envía la copia completa del archivo multimedia de entrada al host SSH configurado; también se envía cualquier token HF configurado.
 - **Tratamiento de medios sensibles:** `prepare` deja la grabación original en su ruta de entrada y la copia en `projects/<name>/`. El audio temporal puede guardarse en el directorio temporal del sistema operativo. El modo remoto guarda una copia de trabajo en el `workdir` SSH configurado e intenta limpiarla en un bloque `finally`, pero no verifica que la limpieza haya tenido éxito.
-- **Compromiso de respuesta ante vulnerabilidades:**
+- **Objetivo de respuesta ante vulnerabilidades:**
   - **SLA de respuesta inicial:** Confirmación de recepción de informes de vulnerabilidad en un plazo de 48 horas.
   - **SLA de triaje técnico:** Evaluación de la gravedad en un plazo de 5 días laborables.
   - **Canal de comunicación:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) o correo directo a `kontakt@lukas-geiger-ai.de`.

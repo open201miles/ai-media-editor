@@ -31,7 +31,7 @@
 | 02 | [Visual Architecture Flowchart](#architecture-flowchart) | 5-tier system topology diagram from raw media intake to deterministic export |
 | 03 | [End-to-End Execution Lifecycle Sequence](#end-to-end-execution-lifecycle-sequence) | Sequence diagram detailing preflight, STT, frame contact sheets, and cut execution |
 | 04 | [Target Personas & Discoverability](#marketing--target-personas) | 4 core user profiles (`[PERSONA-01]`–`[PERSONA-04]`) and high-intent SEO queries |
-| 05 | [At a glance](#comparative-matrix-vs-alternatives) | |
+| 05 | [At a glance](#comparative-matrix-vs-alternatives) | 10 dimensions |
 | 06 | [The 8 Production Usecases](#the-8-usecases) | Comprehensive matrix of audio, video, explainer, and advertising workflows |
 | 07 | [Getting Started & Setup](#getting-started--setup) | Prerequisites, `<TOOLS_ROOT>` configuration, and environment initialization |
 | 08 | [CLI Reference & Commands](#cli-reference--commands) | Step-by-step CLI commands for `doctor`, `modes`, `prepare`, and `frames` |

@@ -31,7 +31,7 @@
 | 02 | [ビジュアルアーキテクチャのフローチャート](#architecture-flowchart) | 生メディアの受け入れから決定論的なエクスポートまでを示す5層のシステム構成図 |
 | 03 | [エンドツーエンド実行ライフサイクルのシーケンス](#end-to-end-execution-lifecycle-sequence) | 事前チェック、STT、フレームのサムネイル一覧、カット実行を示すシーケンス図 |
 | 04 | [対象ユーザー像と見つけやすさ](#marketing--target-personas) | 4つの主要ユーザープロファイル（`[PERSONA-01]`–`[PERSONA-04]`）と高意図 SEO 検索語 |
-| 05 | [特徴の一覧](#comparative-matrix-vs-alternatives) | |
+| 05 | [特徴の一覧](#comparative-matrix-vs-alternatives) | 10 項目 |
 | 06 | [本番向け8つのユースケース](#the-8-usecases) | 音声、動画、解説、広告ワークフローの包括的なマトリクス |
 | 07 | [導入とセットアップ](#getting-started--setup) | 前提条件、`<TOOLS_ROOT>` の設定、環境の初期化 |
 | 08 | [CLI リファレンスとコマンド](#cli-reference--commands) | `doctor`、`modes`、`prepare`、`frames` の手順付き CLI コマンド |
@@ -309,7 +309,7 @@ Halloween Window Projection の制作パイプライン（`T-20261025-256694132`
 
 - **ローカル処理が既定：** ローカル STT が既定ですが、コードはモデルの読み込みをオフラインに限定するよう強制しません。`compute.prefer=mac` を選ぶと、入力メディアファイル全体のコピーが設定済み SSH ホストへ送られ、設定済みの HF トークンも送られます。
 - **機密メディアの取り扱い：** `prepare` は元の録音を入力パスに残し、`projects/<name>/` にコピーします。一時音声は OS の一時ディレクトリに置かれる場合があります。リモートモードでは設定済み SSH `workdir` に作業用コピーを保存します。`finally` ブロックで削除を試みますが、成功は確認されません。
-- **脆弱性対応のコミットメント：**
+- **脆弱性対応の目標：**
   - **初回応答 SLA：** 提出された脆弱性報告の受領確認を48時間以内に行います。
   - **技術トリアージ SLA：** 深刻度の評価を含め、5営業日以内に対応します。
   - **報告窓口：** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories)、または `kontakt@lukas-geiger-ai.de` への直接メール。

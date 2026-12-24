@@ -31,7 +31,7 @@
 | 02 | [Schéma du flux d’architecture](#architecture-flowchart) | Topologie système à 5 niveaux, de la réception des médias bruts à l’export déterministe |
 | 03 | [Séquence du cycle d’exécution de bout en bout](#end-to-end-execution-lifecycle-sequence) | Diagramme de séquence du précontrôle, du STT, des planches-contact et de l’exécution des coupes |
 | 04 | [Profils cibles et découvrabilité](#marketing--target-personas) | 4 profils d’utilisateurs principaux (`[PERSONA-01]`–`[PERSONA-04]`) et requêtes SEO à forte intention |
-| 05 | [Caractéristiques en bref](#comparative-matrix-vs-alternatives) | Matrice de fonctionnalités à 10 dimensions face aux SaaS cloud, NLE lourds, CLI brutes et API hébergées |
+| 05 | [Caractéristiques en bref](#comparative-matrix-vs-alternatives) | 10 dimensions |
 | 06 | [Les 8 cas d’usage en production](#the-8-usecases) | Matrice complète des flux de travail audio, vidéo, explicatifs et publicitaires |
 | 07 | [Premiers pas et configuration](#getting-started--setup) | Prérequis, configuration de `<TOOLS_ROOT>` et initialisation de l’environnement |
 | 08 | [Référence CLI et commandes](#cli-reference--commands) | Commandes détaillées pour `doctor`, `modes`, `prepare` et `frames` |
@@ -165,7 +165,7 @@ sequenceDiagram
 ### [PERSONA-04] Responsables sécurité et conformité des médias en entreprise
 - **Profil :** Responsables de la conformité et de la sécurité de l’information dans des secteurs réglementés (santé, droit, banque).
 - **Point de friction :** Les politiques organisationnelles ou les exigences contractuelles peuvent interdire l’envoi d’enregistrements propriétaires à des fournisseurs de transcription hébergés.
-- **Solution :** Le STT local est le mode par défaut ; lorsque `compute.prefer=mac` est sélectionné, la copie complète du fichier média d’entrée est envoyée à l’hôte SSH configuré. Le mode sélectionné doit correspondre aux exigences de traitement des données de l’organisation. L’exécution sans privilèges via `RunAsInvoker` (`INV-RUNAS-02`), la SBOM de niveau 1 et un SLA formel de réponse aux vulnérabilités sous 48 heures sont également documentés.
+- **Solution :** Le STT local est le mode par défaut ; lorsque `compute.prefer=mac` est sélectionné, la copie complète du fichier média d’entrée est envoyée à l’hôte SSH configuré. Le mode sélectionné doit correspondre aux exigences de traitement des données de l’organisation. L’exécution sans privilèges via `RunAsInvoker` (`INV-RUNAS-02`), la SBOM de niveau 1 et un objectif de SLA de réponse aux vulnérabilités sous 48 heures sont également documentés.
 - **Requête à forte intention :** `"zero egress video transcription and cutting"`
 
 ---
@@ -311,7 +311,7 @@ L’architecture documente 10 invariants d’exécution ; le comportement dépen
 
 - **Traitement local par défaut :** le STT local est le mode par défaut, mais le chargement des modèles n’est pas forcé à rester hors ligne. Avec `compute.prefer=mac`, la copie complète du fichier média d’entrée est envoyée à l’hôte SSH configuré ; un jeton HF configuré est également transmis.
 - **Traitement des médias sensibles :** `prepare` laisse l’enregistrement original à son chemin d’entrée et le copie dans `projects/<name>/`. L’audio temporaire peut se trouver dans le répertoire temporaire du système d’exploitation. En mode distant, une copie de travail est stockée dans le `workdir` SSH configuré ; son nettoyage est tenté dans un bloc `finally`, mais sa réussite n’est pas vérifiée.
-- **Engagement de réponse aux vulnérabilités :**
+- **Objectif de réponse aux vulnérabilités :**
   - **SLA de première réponse :** sous 48 heures pour confirmer la réception des rapports de vulnérabilité soumis.
   - **SLA de triage technique :** sous 5 jours ouvrables, avec évaluation de la gravité.
   - **Canal de signalement :** [Avis de sécurité GitHub](https://github.com/open201miles/ai-media-editor/security/advisories) ou courriel direct à `kontakt@lukas-geiger-ai.de`.

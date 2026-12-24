@@ -26,7 +26,7 @@ If you discover a potential security vulnerability in `ai-media-editor`, please 
 2. **Preferred Method**: Use GitHub Private Vulnerability Reporting via
    [Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) → *New draft security advisory*.
 3. **Alternative Method**: Contact the maintainers directly via email:
-   - `kontakt@lukas-geiger-ai.de` (Umbrella organization security contact)
+   - `kontakt@lukas-geiger-ai.de` (maintainer contact)
 
 Include detailed reproduction steps, environment details (OS, Python version, tool versions), affected workflows, and an impact assessment.
 
@@ -67,7 +67,7 @@ Wenn Sie eine Sicherheitslücke in `ai-media-editor` entdecken, melden Sie diese
 2. **Bevorzugter Weg**: Nutzen Sie die private Sicherheitsberatung auf GitHub via
    [Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) → *New draft security advisory*.
 3. **Alternativer Weg**: Kontaktieren Sie uns direkt per E-Mail:
-   - `kontakt@lukas-geiger-ai.de` (Sicherheitskontakt der Dachorganisation)
+   - `kontakt@lukas-geiger-ai.de` (Kontakt des Maintainers)
 
 Bitte geben Sie eine genaue Problembeschreibung, Reproduktionsschritte, Betriebssystem-/Python-Version und das erwartete Sicherheitsrisiko an.
 
@@ -82,7 +82,7 @@ Bitte geben Sie eine genaue Problembeschreibung, Reproduktionsschritte, Betriebs
 - **Remote-Compute**: Bei `compute.prefer=mac` wird die vollständige Kopie der Eingabemedien-Datei per SCP an den konfigurierten SSH-Host gesendet. Jeder konfigurierte HF-Token wird ebenfalls in einer temporären Datei übertragen. Das isolierte Remote-Arbeitsverzeichnis wird im `finally`-Block best-effort bereinigt; der Erfolg wird nicht geprüft.
 - **Produktions-Gate**: Optionale Cloud-Workflows unter `production/` erfordern eine explizite Rechte-, Einverständnis- und Lizenzprüfung vor jedem Upload.
 
-### Reaktionszeiten & SLA-Zusagen
+### Reaktionszeiten & SLA-Ziele
 
 - **Erstreaktion**: Innerhalb von 48 Stunden zur Eingangsbestätigung eingereichter Meldungen.
 - **Technische Triage**: Innerhalb von 5 Werktagen mit Schweregrad-Einstufung und Bestätigung.

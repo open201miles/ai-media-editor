@@ -31,7 +31,7 @@
 | 02 | [Systemarchitektur-Ablaufdiagramm](#systemarchitektur-ablaufdiagramm) | 5-Ebenen-Systemtopologie von der Medienaufnahme bis zum deterministischen Export |
 | 03 | [End-to-End Ausführungs-Sequenz](#end-to-end-ausführungs-sequenz) | Sequenzdiagramm zu Preflight, STT, Frame-Kontaktbögen und Schnittausführung |
 | 04 | [Zielgruppen & Auffindbarkeit](#marketing--zielgruppen) | 4 Kern-Zielgruppenprofile (`[PERSONA-01]`–`[PERSONA-04]`) und High-Intent-Suchbegriffe |
-| 05 | [Eigenschaften im Überblick](#vergleichsmatrix-gegenueber-alternativen) | |
+| 05 | [Eigenschaften im Überblick](#vergleichsmatrix-gegenueber-alternativen) | 10 Dimensionen |
 | 06 | [Die 8 Anwendungsfälle](#die-8-anwendungsfälle) | Detaillierte Übersicht der Audio-, Video-, Explainer- und Werbeclip-Workflows |
 | 07 | [Erste Schritte & Einrichtung](#erste-schritte--einrichtung) | Voraussetzungen, `<TOOLS_ROOT>`-Konfiguration und Initialisierung |
 | 08 | [CLI-Referenz & Befehle](#cli-referenz--befehle) | Befehle für `doctor`, `modes`, `prepare` und `frames` im Überblick |
@@ -312,7 +312,7 @@ Die Architektur dokumentiert 10 Laufzeit-Invarianten; das Verhalten hängt vom g
 
 - **Local-First-Verarbeitung**: Lokales STT ist der Standard, aber der Code erzwingt keinen Offline-Modus beim Laden der Modelle. Bei `compute.prefer=mac` wird die vollständige Kopie der Eingabemedien-Datei an den konfigurierten SSH-Host gesendet; ein konfigurierter HF-Token wird ebenfalls übertragen.
 - **Umgang mit sensiblen Medien**: `prepare` lässt die Originalaufnahme an ihrem Eingabepfad und kopiert sie nach `projects/<name>/`. Temporäres Audio kann im OS-Tempverzeichnis liegen. Im Remote-Modus liegt eine Arbeitskopie im konfigurierten SSH-`workdir`; die Bereinigung wird im `finally`-Block versucht, aber nicht verifiziert.
-- **Sicherheits-Reaktionsverpflichtung**:
+- **Angestrebte Sicherheits-Reaktionszeiten**:
   - **Erstprüfungs-SLA**: Innerhalb von 48 Stunden zur Bestätigung eingereichter Sicherheitsberichte.
   - **Technische Triage-SLA**: Innerhalb von 5 Werktagen mit Schweregrad-Einstufung.
   - **Meldekanäle**: [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) oder direkte E-Mail an `kontakt@lukas-geiger-ai.de`.

@@ -31,7 +31,7 @@
 | 02 | [Fluxograma da arquitetura visual](#architecture-flowchart) | Diagrama da topologia em 5 camadas, da entrada de mídia bruta à exportação determinística |
 | 03 | [Sequência do ciclo completo de execução](#end-to-end-execution-lifecycle-sequence) | Diagrama de sequência do pré-voo, STT, pranchas de quadros e execução dos cortes |
 | 04 | [Personas-alvo e descoberta](#marketing--target-personas) | 4 perfis centrais de usuários (`[PERSONA-01]`–`[PERSONA-04]`) e consultas SEO de alta intenção |
-| 05 | [Características em resumo](#comparative-matrix-vs-alternatives) | Matriz de recursos em 10 dimensões frente a SaaS em nuvem, NLEs completos, CLI direta e APIs hospedadas |
+| 05 | [Características em resumo](#comparative-matrix-vs-alternatives) | 10 dimensões |
 | 06 | [Os 8 casos de uso em produção](#the-8-usecases) | Matriz abrangente de fluxos de trabalho de áudio, vídeo, explicativos e publicidade |
 | 07 | [Primeiros passos e configuração](#getting-started--setup) | Pré-requisitos, configuração de `<TOOLS_ROOT>` e inicialização do ambiente |
 | 08 | [Referência de CLI e comandos](#cli-reference--commands) | Comandos de CLI passo a passo para `doctor`, `modes`, `prepare` e `frames` |
@@ -311,7 +311,7 @@ A arquitetura documenta 10 invariantes de execução; o comportamento depende do
 
 - **Processamento local por padrão:** o STT local é o padrão, mas o carregamento dos modelos não é forçado a permanecer offline. Com `compute.prefer=mac`, uma cópia do arquivo de mídia de entrada completo é enviada ao host SSH configurado; um token HF configurado também é enviado.
 - **Tratamento de mídia sensível:** `prepare` mantém a gravação original em seu caminho de entrada e a copia para `projects/<name>/`. Áudio temporário pode usar o diretório temporário do SO. O modo remoto mantém uma cópia de trabalho no `workdir` SSH configurado; a limpeza é tentada em um bloco `finally`, mas o sucesso não é verificado.
-- **Compromisso de resposta a vulnerabilidades:**
+- **Meta de resposta a vulnerabilidades:**
   - **SLA de resposta inicial:** confirmação de recebimento de relatórios de vulnerabilidade enviados em até 48 horas.
   - **SLA de triagem técnica:** em até 5 dias úteis, com avaliação de severidade.
   - **Canal de reporte:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) ou e-mail direto para `kontakt@lukas-geiger-ai.de`.
