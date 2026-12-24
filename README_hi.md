@@ -2,13 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="संस्करण 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI स्थिति: सफल"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="परीक्षण सफल"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="प्लेटफ़ॉर्म"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="गोपनीयता: डिफ़ॉल्ट रूप से स्थानीय; वैकल्पिक SSH STT"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="सुरक्षा: विशेषाधिकार उन्नयन नहीं"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="सुरक्षा SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="कोड शैली: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="इकोसिस्टम: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="अम्ब्रेला संगठन: open-bricks"></a>
@@ -34,7 +31,7 @@
 | 02 | [दृश्य आर्किटेक्चर फ़्लोचार्ट](#architecture-flowchart) | कच्चे मीडिया के इनपुट से नियतात्मक निर्यात तक 5-स्तरीय सिस्टम संरचना का आरेख |
 | 03 | [आरंभ से अंत तक निष्पादन जीवनचक्र क्रम](#end-to-end-execution-lifecycle-sequence) | प्रीफ़्लाइट, STT, फ्रेम थंबनेल शीट और कट निष्पादन का क्रम-आरेख |
 | 04 | [लक्षित व्यक्तित्व और खोजयोग्यता](#marketing--target-personas) | 4 मुख्य उपयोगकर्ता प्रोफ़ाइल (`[PERSONA-01]`–`[PERSONA-04]`) और उच्च-इरादा SEO खोजें |
-| 05 | [विकल्पों के मुकाबले तुलना मैट्रिक्स](#comparative-matrix-vs-alternatives) | क्लाउड SaaS, भारी NLE, सीधे CLI और होस्टेड API के मुकाबले 10-आयामी सुविधा मैट्रिक्स |
+| 05 | [विशेषताएँ एक नज़र में](#comparative-matrix-vs-alternatives) | क्लाउड SaaS, भारी NLE, सीधे CLI और होस्टेड API के मुकाबले 10-आयामी सुविधा मैट्रिक्स |
 | 06 | [8 उत्पादन उपयोग-मामले](#the-8-usecases) | ऑडियो, वीडियो, व्याख्यात्मक वीडियो और विज्ञापन कार्यप्रवाहों का व्यापक मैट्रिक्स |
 | 07 | [शुरुआत और सेटअप](#getting-started--setup) | पूर्वापेक्षाएँ, `<TOOLS_ROOT>` कॉन्फ़िगरेशन और वातावरण आरंभ करना |
 | 08 | [CLI संदर्भ और कमांड](#cli-reference--commands) | `doctor`, `modes`, `prepare` और `frames` के लिए चरण-दर-चरण CLI कमांड |
@@ -174,22 +171,20 @@ sequenceDiagram
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. विकल्पों के मुकाबले तुलना मैट्रिक्स
+## 5. विशेषताएँ एक नज़र में
 
-निम्न 10-आयामी मैट्रिक्स `ai-media-editor` की तुलना पुराने और प्रतिस्पर्धी तरीकों से करता है; इसमें चुने गए संचालन मोड के दायरे में दस्तावेजीकृत रनटाइम इनवेरिएंट शामिल हैं:
-
-| आयाम और इनवेरिएंट | ai-media-editor | क्लाउड SaaS (Descript / ElevenLabs) | व्यावसायिक NLE (Premiere / DaVinci) | सीधे CLI / Shell (FFmpeg) | होस्टेड API (Whisper API / Google STT) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. स्थानीय-प्रथम और मोड-विशिष्ट डेटा प्रवाह (`INV-LOCAL-01`)** | :white_check_mark: डिफ़ॉल्ट स्थानीय-प्रथम; वैकल्पिक SSH STT | :x: अनिवार्य क्लाउड अपलोड | :warning: स्थानीय (मालिकाना टेलीमेट्री) | :white_check_mark: 100% ऑफ़लाइन स्थानीय | :x: बाहरी क्लाउड प्रसंस्करण |
-| **2. बिना विशेषाधिकार वाला उपयोगकर्ता-मोड (`INV-RUNAS-02`)** | :white_check_mark: मानक `RunAsInvoker` | :warning: ब्राउज़र / सहायक ऐप | :warning: प्रशासनिक इंस्टॉलर / डेमन | :white_check_mark: उपयोगकर्ता-स्तर के विशेषाधिकार | :white_check_mark: API क्लाइंट स्तर |
-| **3. स्रोत की गैर-विनाशकारी सुरक्षा (`INV-PREV-03`)** | :white_check_mark: `prepare` मूल इनपुट को सुरक्षित रखता है | :warning: क्लाउड मीडिया प्रतिलिपि | :white_check_mark: गैर-विनाशकारी परियोजनाएँ | :warning: अनजाने में ओवरराइट होना आसान | :white_check_mark: इनपुट मीडिया सुरक्षित |
-| **4. नियतात्मक संश्लेषण (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON और निश्चित seed से संगीत रचना | :x: क्लाउड के परिणामों में स्टोकेस्टिक बदलाव | :warning: परियोजना की जटिल स्थिति | :warning: असंरचित आउटपुट | :x: अनियतात्मक विलंब |
-| **5. परियोजना-नाम सत्यापन (`INV-BOUNDARY-05`)** | :white_check_mark: केवल नाम की जाँच; फ़ाइल-सिस्टम सैंडबॉक्स नहीं | :warning: होस्टेड क्लाउड बकेट | :warning: मनमाना फ़ाइल सिस्टम | :x: पथ सत्यापन नहीं | :white_check_mark: क्लाउड टेनेंट सीमा |
-| **6. विंडो फ़्लैशिंग दमन (`INV-SUBPROC-06`)** | :white_check_mark: पहले से लोड `windowsHide` | :heavy_minus_sign: लागू नहीं (वेब UI) | :heavy_minus_sign: लागू नहीं (डेस्कटॉप GUI) | :x: व्यवधानकारी कंसोल विंडो | :heavy_minus_sign: लागू नहीं (HTTP अनुरोध) |
-| **7. क्रॉस-प्लेटफ़ॉर्म समर्थन (`INV-PARITY-07`)** | :white_check_mark: OS-विशिष्ट पथों के साथ Windows, Linux, macOS | :warning: ब्राउज़र पर निर्भर | :x: OS-विशिष्ट सुविधाएँ | :white_check_mark: POSIX / Windows | :white_check_mark: क्रॉस-प्लेटफ़ॉर्म HTTP |
-| **8. बहु-एजेंट समवर्ती उपयोग (`INV-SYNC-08`)** | :white_check_mark: लॉक अनुशासन और साफ़ Git | :x: एकल-उपयोगकर्ता SaaS सत्र | :x: एकल-एडिटर परियोजना लॉक | :warning: समवर्ती उपयोग के टकराव | :warning: दर-सीमा के अवरोध |
-| **9. एजेंट और LLM पठनीयता (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, फ्रेम थंबनेल शीट, `llms.txt` | :x: बंद बाइनरी / HTML DOM | :x: जटिल बाइनरी परियोजना फ़ाइलें | :warning: कच्चा टेक्स्ट stdout/stderr | :warning: केवल टेक्स्ट ट्रांसक्रिप्ट |
-| **10. समन्वित सुरक्षा SLA (`INV-SLA-10`)** | :white_check_mark: 48 घंटे में उत्तर / 5 दिनों में ट्रायेज | :warning: एंटरप्राइज़ सहायता कतार | :warning: तिमाही व्यावसायिक अपडेट | :heavy_minus_sign: अनुरक्षण-विहीन स्क्रिप्ट | :warning: सामान्य क्लाउड SLA |
+| आयाम और इनवेरिएंट | ai-media-editor |
+|---|:---:|
+| **1. स्थानीय-प्रथम और मोड-विशिष्ट डेटा प्रवाह (`INV-LOCAL-01`)** | :white_check_mark: डिफ़ॉल्ट स्थानीय-प्रथम; वैकल्पिक SSH STT |
+| **2. बिना विशेषाधिकार वाला उपयोगकर्ता-मोड (`INV-RUNAS-02`)** | :white_check_mark: मानक `RunAsInvoker` |
+| **3. स्रोत की गैर-विनाशकारी सुरक्षा (`INV-PREV-03`)** | :white_check_mark: `prepare` मूल इनपुट को सुरक्षित रखता है |
+| **4. नियतात्मक संश्लेषण (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON और निश्चित seed से संगीत रचना |
+| **5. परियोजना-नाम सत्यापन (`INV-BOUNDARY-05`)** | :white_check_mark: केवल नाम की जाँच; फ़ाइल-सिस्टम सैंडबॉक्स नहीं |
+| **6. विंडो फ़्लैशिंग दमन (`INV-SUBPROC-06`)** | :white_check_mark: पहले से लोड `windowsHide` |
+| **7. क्रॉस-प्लेटफ़ॉर्म समर्थन (`INV-PARITY-07`)** | :white_check_mark: OS-विशिष्ट पथों के साथ Windows, Linux, macOS |
+| **8. बहु-एजेंट समवर्ती उपयोग (`INV-SYNC-08`)** | :white_check_mark: लॉक अनुशासन और साफ़ Git |
+| **9. एजेंट और LLM पठनीयता (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, फ्रेम थंबनेल शीट, `llms.txt` |
+| **10. समन्वित सुरक्षा SLA (`INV-SLA-10`)** | :white_check_mark: 48 घंटे में उत्तर / 5 दिनों में ट्रायेज |
 
 विस्तृत विपणन विश्लेषण, खोज कीवर्ड और खोजयोग्यता लॉग: [`MARKETING-LOG.txt`](MARKETING-LOG.txt)।
 
@@ -319,7 +314,7 @@ Halloween Window Projection उत्पादन पाइपलाइन (`T-2
 - **भेद्यता प्रतिक्रिया प्रतिबद्धता:**
   - **प्रारंभिक उत्तर SLA:** जमा की गई भेद्यता रिपोर्ट की पुष्टि 48 घंटे के भीतर।
   - **तकनीकी ट्रायेज SLA:** गंभीरता आकलन के साथ 5 कार्य-दिवस के भीतर।
-  - **रिपोर्टिंग माध्यम:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) या सीधे `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` और `lukas@open-bricks.org` पर ईमेल करें।
+  - **रिपोर्टिंग माध्यम:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) या सीधे `kontakt@lukas-geiger-ai.de` पर ईमेल करें।
   - पूरी जानकारी के लिए [`SECURITY.md`](SECURITY.md) देखें।
 
 ---

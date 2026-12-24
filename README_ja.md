@@ -2,13 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="バージョン 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI 状態"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="テスト合格"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="対応プラットフォーム"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="プライバシー：ローカル優先が既定、SSH STT は任意"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="セキュリティ：権限昇格なし"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="セキュリティ SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="コードスタイル：Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="エコシステム：ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="アンブレラ組織：open-bricks"></a>
@@ -34,7 +31,7 @@
 | 02 | [ビジュアルアーキテクチャのフローチャート](#architecture-flowchart) | 生メディアの受け入れから決定論的なエクスポートまでを示す5層のシステム構成図 |
 | 03 | [エンドツーエンド実行ライフサイクルのシーケンス](#end-to-end-execution-lifecycle-sequence) | 事前チェック、STT、フレームのサムネイル一覧、カット実行を示すシーケンス図 |
 | 04 | [対象ユーザー像と見つけやすさ](#marketing--target-personas) | 4つの主要ユーザープロファイル（`[PERSONA-01]`–`[PERSONA-04]`）と高意図 SEO 検索語 |
-| 05 | [代替手段との比較マトリクス](#comparative-matrix-vs-alternatives) | クラウド SaaS、大規模 NLE、素の CLI、ホスト型 API を10項目で比較 |
+| 05 | [特徴の一覧](#comparative-matrix-vs-alternatives) | |
 | 06 | [本番向け8つのユースケース](#the-8-usecases) | 音声、動画、解説、広告ワークフローの包括的なマトリクス |
 | 07 | [導入とセットアップ](#getting-started--setup) | 前提条件、`<TOOLS_ROOT>` の設定、環境の初期化 |
 | 08 | [CLI リファレンスとコマンド](#cli-reference--commands) | `doctor`、`modes`、`prepare`、`frames` の手順付き CLI コマンド |
@@ -174,22 +171,20 @@ sequenceDiagram
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. 代替手段との比較マトリクス
+## 5. 特徴の一覧
 
-次の10項目のマトリクスでは、選択した実行モードに応じた適用範囲を持つ、文書化済みの実行時不変条件に照らして、`ai-media-editor` と従来型・競合方式を比較します：
-
-| 項目と不変条件 | ai-media-editor | クラウド SaaS（Descript / ElevenLabs） | 商用 NLE（Premiere / DaVinci） | 生の CLI / Shell（FFmpeg） | ホスト型 API（Whisper API / Google STT） |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. ローカル優先とモード別データフロー（`INV-LOCAL-01`）** | :white_check_mark: ローカルが既定、SSH STT は任意 | :x: クラウドへのアップロード必須 | :warning: ローカル（独自テレメトリーあり） | :white_check_mark: 100% ローカル・オフライン | :x: 外部クラウド処理 |
-| **2. 非特権ユーザーモード（`INV-RUNAS-02`）** | :white_check_mark: 標準の `RunAsInvoker` | :warning: ブラウザー／ヘルパーアプリ | :warning: 管理者インストーラー／デーモン | :white_check_mark: ユーザー権限 | :white_check_mark: API クライアントレベル |
-| **3. 入力メディアの非破壊保護（`INV-PREV-03`）** | :white_check_mark: `prepare` は元の入力を保持 | :warning: クラウドでのメディア複製 | :white_check_mark: 非破壊的なプロジェクト | :warning: 誤上書きの危険 | :white_check_mark: 入力メディアを保持 |
-| **4. 決定論的な合成（`INV-DETERM-04`）** | :white_check_mark: Scribe JSON と固定シードの楽譜 | :x: クラウド上の確率的な揺らぎ | :warning: 複雑なプロジェクト状態 | :warning: 非構造化出力 | :x: 非決定的なレイテンシ |
-| **5. プロジェクト名の検証（`INV-BOUNDARY-05`）** | :white_check_mark: 名前の字句チェック。ファイルシステムの隔離境界ではありません | :warning: ホスト型クラウドバケット | :warning: 任意のファイルシステム | :x: パス検証なし | :white_check_mark: クラウドテナントの境界 |
-| **6. ウィンドウ点滅の抑制（`INV-SUBPROC-06`）** | :white_check_mark: `windowsHide` を事前ロード | :heavy_minus_sign: 該当なし（Web UI） | :heavy_minus_sign: 該当なし（デスクトップ GUI） | :x: コンソールが頻繁に割り込む | :heavy_minus_sign: 該当なし（HTTP リクエスト） |
-| **7. クロスプラットフォーム対応（`INV-PARITY-07`）** | :white_check_mark: Windows、Linux、macOS。パスは OS ごとに設定 | :warning: ブラウザー依存 | :x: OS 固有機能 | :white_check_mark: POSIX / Windows | :white_check_mark: クロスプラットフォーム HTTP |
-| **8. マルチエージェントの同時実行（`INV-SYNC-08`）** | :white_check_mark: ロック規律とクリーンな Git 状態 | :x: 単一ユーザーの SaaS セッション | :x: 単一エディターのプロジェクトロック | :warning: 同時実行の競合 | :warning: レート制限によるボトルネック |
-| **9. エージェントと LLM の可読性（`INV-DOCS-09`）** | :white_check_mark: Scribe JSON、フレームのサムネイル一覧、`llms.txt` | :x: クローズドなバイナリ／HTML DOM | :x: 複雑なバイナリプロジェクトファイル | :warning: 生テキストの stdout/stderr | :warning: テキストの文字起こしのみ |
-| **10. 連携したセキュリティ SLA（`INV-SLA-10`）** | :white_check_mark: 48時間応答／5日トリアージ | :warning: エンタープライズサポート窓口 | :warning: 四半期ごとの商用アップデート | :heavy_minus_sign: 保守されていないスクリプト | :warning: 標準的なクラウド SLA |
+| 項目と不変条件 | ai-media-editor |
+|---|:---:|
+| **1. ローカル優先とモード別データフロー（`INV-LOCAL-01`）** | :white_check_mark: ローカルが既定、SSH STT は任意 |
+| **2. 非特権ユーザーモード（`INV-RUNAS-02`）** | :white_check_mark: 標準の `RunAsInvoker` |
+| **3. 入力メディアの非破壊保護（`INV-PREV-03`）** | :white_check_mark: `prepare` は元の入力を保持 |
+| **4. 決定論的な合成（`INV-DETERM-04`）** | :white_check_mark: Scribe JSON と固定シードの楽譜 |
+| **5. プロジェクト名の検証（`INV-BOUNDARY-05`）** | :white_check_mark: 名前の字句チェック。ファイルシステムの隔離境界ではありません |
+| **6. ウィンドウ点滅の抑制（`INV-SUBPROC-06`）** | :white_check_mark: `windowsHide` を事前ロード |
+| **7. クロスプラットフォーム対応（`INV-PARITY-07`）** | :white_check_mark: Windows、Linux、macOS。パスは OS ごとに設定 |
+| **8. マルチエージェントの同時実行（`INV-SYNC-08`）** | :white_check_mark: ロック規律とクリーンな Git 状態 |
+| **9. エージェントと LLM の可読性（`INV-DOCS-09`）** | :white_check_mark: Scribe JSON、フレームのサムネイル一覧、`llms.txt` |
+| **10. 連携したセキュリティ SLA（`INV-SLA-10`）** | :white_check_mark: 48時間応答／5日トリアージ |
 
 詳細なマーケティング分析、検索キーワード、発見ログ：[`MARKETING-LOG.txt`](MARKETING-LOG.txt)。
 
@@ -317,7 +312,7 @@ Halloween Window Projection の制作パイプライン（`T-20261025-256694132`
 - **脆弱性対応のコミットメント：**
   - **初回応答 SLA：** 提出された脆弱性報告の受領確認を48時間以内に行います。
   - **技術トリアージ SLA：** 深刻度の評価を含め、5営業日以内に対応します。
-  - **報告窓口：** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories)、または `security@open-bricks.org`、`security@ellmos.ai`、`support@lukasgeiger.com`、`lukas@open-bricks.org` への直接メール。
+  - **報告窓口：** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories)、または `kontakt@lukas-geiger-ai.de` への直接メール。
   - 詳細は [`SECURITY.md`](SECURITY.md) を参照してください。
 
 ---

@@ -2,13 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="Version 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="Estado de CI"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="Pruebas superadas"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="Plataformas"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--por--defecto-success" alt="Privacidad: Local-First por defecto; STT SSH opcional"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="Seguridad: sin elevación"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="SLA de seguridad"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="Estilo de código: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="Ecosistema: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="Organización paraguas: open-bricks"></a>
@@ -34,7 +31,7 @@
 | 02 | [Diagrama visual de arquitectura](#architecture-flowchart) | Diagrama de topología en 5 capas, desde la entrada de medios sin procesar hasta la exportación determinista |
 | 03 | [Secuencia del ciclo de ejecución de extremo a extremo](#end-to-end-execution-lifecycle-sequence) | Diagrama de secuencia con el preflight, STT, las hojas de contacto de fotogramas y la ejecución de cortes |
 | 04 | [Perfiles objetivo y visibilidad](#marketing--target-personas) | 4 perfiles de usuario principales (`[PERSONA-01]`–`[PERSONA-04]`) y búsquedas SEO de alta intención |
-| 05 | [Matriz comparativa de alternativas](#comparative-matrix-vs-alternatives) | Matriz de funciones de 10 dimensiones frente a SaaS en la nube, NLE completos, CLI sin procesar y API alojadas |
+| 05 | [Características de un vistazo](#comparative-matrix-vs-alternatives) | Matriz de funciones de 10 dimensiones frente a SaaS en la nube, NLE completos, CLI sin procesar y API alojadas |
 | 06 | [Los 8 casos de uso de producción](#the-8-usecases) | Matriz completa de flujos de trabajo de audio, vídeo, vídeos explicativos y publicidad |
 | 07 | [Primeros pasos y configuración](#getting-started--setup) | Requisitos previos, configuración de `<TOOLS_ROOT>` e inicialización del entorno |
 | 08 | [Referencia y comandos de CLI](#cli-reference--commands) | Comandos de CLI paso a paso para `doctor`, `modes`, `prepare` y `frames` |
@@ -168,28 +165,26 @@ sequenceDiagram
 ### [PERSONA-04] Responsables empresariales de seguridad y cumplimiento de medios
 - **Perfil:** Responsables de cumplimiento y seguridad de la información en sectores regulados (sanidad, derecho y banca).
 - **Problema:** Las políticas internas o los requisitos contractuales pueden impedir enviar grabaciones empresariales a proveedores de transcripción alojados.
-- **Solución:** El STT local es el modo predeterminado; al elegir `compute.prefer=mac`, se envía la copia completa del archivo multimedia de entrada al host SSH configurado. El modo elegido debe ajustarse a los requisitos de tratamiento de datos de la organización. También se documentan la ejecución sin privilegios mediante `RunAsInvoker` (`INV-RUNAS-02`), una SBOM de nivel 1 y un SLA formal de respuesta a vulnerabilidades de 48 horas.
+- **Solución:** El STT local es el modo predeterminado; al elegir `compute.prefer=mac`, se envía la copia completa del archivo multimedia de entrada al host SSH configurado. El modo elegido debe ajustarse a los requisitos de tratamiento de datos de la organización. También se documentan la ejecución sin privilegios mediante `RunAsInvoker` (`INV-RUNAS-02`), una SBOM de nivel 1 y un SLA orientativo de respuesta a vulnerabilidades de 48 horas.
 - **Búsqueda de alta intención:** `"zero egress video transcription and cutting"`
 
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. Matriz comparativa de alternativas
+## 5. Características de un vistazo
 
-La siguiente matriz de 10 dimensiones compara `ai-media-editor` con enfoques heredados y competidores mediante invariantes de ejecución documentadas, cuyo alcance depende del modo operativo seleccionado:
-
-| Dimensión e invariante | ai-media-editor | SaaS en la nube (Descript / ElevenLabs) | NLE comerciales (Premiere / DaVinci) | CLI / Shell sin procesar (FFmpeg) | API alojadas (Whisper API / Google STT) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. Local-First y flujo de datos según el modo (`INV-LOCAL-01`)** | :white_check_mark: Local-First por defecto; STT SSH opcional | :x: Subida obligatoria a la nube | :warning: Local (telemetría propietaria) | :white_check_mark: 100 % sin conexión en local | :x: Procesamiento externo en la nube |
-| **2. Modo de usuario sin privilegios (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` estándar | :warning: Navegador / aplicación auxiliar | :warning: Instalador / daemon de administrador | :white_check_mark: Privilegios de usuario | :white_check_mark: Nivel de cliente de API |
-| **3. Protección no destructiva del material de origen (`INV-PREV-03`)** | :white_check_mark: `prepare` conserva el original | :warning: Duplicación de medios en la nube | :white_check_mark: Proyectos no destructivos | :warning: Riesgo de sobrescritura accidental | :white_check_mark: Se conserva el material de entrada |
-| **4. Síntesis determinista (`INV-DETERM-04`)** | :white_check_mark: JSON de Scribe y partitura con semilla fija | :x: Variación estocástica en la nube | :warning: Estado de proyecto complejo | :warning: Salidas sin estructura | :x: Latencia no determinista |
-| **5. Validación de nombres de proyecto (`INV-BOUNDARY-05`)** | :white_check_mark: Comprobación léxica de nombres; no es una jaula del sistema de archivos | :warning: Bucket en la nube del proveedor | :warning: Sistema de archivos arbitrario | :x: Sin validación de rutas | :white_check_mark: Límite del espacio del cliente en la nube |
-| **6. Supresión del destello de ventanas (`INV-SUBPROC-06`)** | :white_check_mark: `windowsHide` precargado | :heavy_minus_sign: No aplicable (interfaz web) | :heavy_minus_sign: No aplicable (interfaz de escritorio) | :x: Aperturas de consola molestas | :heavy_minus_sign: No aplicable (solicitudes HTTP) |
-| **7. Compatibilidad entre plataformas (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux y macOS con rutas específicas por sistema operativo | :warning: Depende del navegador | :x: Funciones específicas del sistema operativo | :white_check_mark: POSIX / Windows | :white_check_mark: HTTP multiplataforma |
-| **8. Concurrencia multiagente (`INV-SYNC-08`)** | :white_check_mark: Disciplina de bloqueo y Git limpio | :x: Sesión SaaS de un solo usuario | :x: Bloqueos de proyecto para un solo editor | :warning: Conflictos de concurrencia | :warning: Cuellos de botella por límites de uso |
-| **9. Legibilidad para agentes y LLM (`INV-DOCS-09`)** | :white_check_mark: JSON de Scribe, hojas de contacto, `llms.txt` | :x: Binario cerrado / DOM HTML | :x: Archivos binarios de proyecto complejos | :warning: Texto sin procesar en stdout/stderr | :warning: Solo transcripciones de texto |
-| **10. SLA coordinado de seguridad (`INV-SLA-10`)** | :white_check_mark: Respuesta en 48 h / triaje en 5 días | :warning: Cola de soporte empresarial | :warning: Actualizaciones comerciales trimestrales | :heavy_minus_sign: Scripts sin mantenimiento | :warning: SLA estándar en la nube |
+| Dimensión e invariante | ai-media-editor |
+|---|:---:|
+| **1. Local-First y flujo de datos según el modo (`INV-LOCAL-01`)** | :white_check_mark: Local-First por defecto; STT SSH opcional |
+| **2. Modo de usuario sin privilegios (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` estándar |
+| **3. Protección no destructiva del material de origen (`INV-PREV-03`)** | :white_check_mark: `prepare` conserva el original |
+| **4. Síntesis determinista (`INV-DETERM-04`)** | :white_check_mark: JSON de Scribe y partitura con semilla fija |
+| **5. Validación de nombres de proyecto (`INV-BOUNDARY-05`)** | :white_check_mark: Comprobación léxica de nombres; no es una jaula del sistema de archivos |
+| **6. Supresión del destello de ventanas (`INV-SUBPROC-06`)** | :white_check_mark: `windowsHide` precargado |
+| **7. Compatibilidad entre plataformas (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux y macOS con rutas específicas por sistema operativo |
+| **8. Concurrencia multiagente (`INV-SYNC-08`)** | :white_check_mark: Disciplina de bloqueo y Git limpio |
+| **9. Legibilidad para agentes y LLM (`INV-DOCS-09`)** | :white_check_mark: JSON de Scribe, hojas de contacto, `llms.txt` |
+| **10. SLA coordinado de seguridad (`INV-SLA-10`)** | :white_check_mark: Respuesta en 48 h / triaje en 5 días |
 
 Análisis de marketing detallado, palabras clave de búsqueda y registro de visibilidad: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
@@ -319,7 +314,7 @@ La arquitectura documenta 10 invariantes de ejecución; el comportamiento depend
 - **Compromiso de respuesta ante vulnerabilidades:**
   - **SLA de respuesta inicial:** Confirmación de recepción de informes de vulnerabilidad en un plazo de 48 horas.
   - **SLA de triaje técnico:** Evaluación de la gravedad en un plazo de 5 días laborables.
-  - **Canal de comunicación:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) o correo directo a `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` y `lukas@open-bricks.org`.
+  - **Canal de comunicación:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) o correo directo a `kontakt@lukas-geiger-ai.de`.
   - Para más detalles, consulta [`SECURITY.md`](SECURITY.md).
 
 ---

@@ -2,13 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="Версия 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="Статус CI"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="Тесты пройдены"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="Платформы"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="Конфиденциальность: локальная обработка по умолчанию; SSH STT необязателен"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="Безопасность: без повышения привилегий"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="SLA безопасности"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="Стиль кода: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="Экосистема: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="Организация верхнего уровня: open-bricks"></a>
@@ -34,7 +31,7 @@
 | 02 | [Блок-схема визуальной архитектуры](#architecture-flowchart) | Пятиуровневая топология системы: от приёма исходных медиа до детерминированного экспорта |
 | 03 | [Последовательность жизненного цикла сквозного выполнения](#end-to-end-execution-lifecycle-sequence) | Диаграмма последовательности: предварительная проверка, STT, листы миниатюр кадров и выполнение монтажа |
 | 04 | [Целевые аудитории и обнаруживаемость](#marketing--target-personas) | 4 основных профиля пользователей (`[PERSONA-01]`–`[PERSONA-04]`) и SEO-запросы с высоким намерением |
-| 05 | [Сравнительная матрица альтернатив](#comparative-matrix-vs-alternatives) | Матрица из 10 параметров для облачных SaaS, тяжёлых NLE, обычных CLI и размещённых API |
+| 05 | [Свойства в обзоре](#comparative-matrix-vs-alternatives) | Матрица из 10 параметров для облачных SaaS, тяжёлых NLE, обычных CLI и размещённых API |
 | 06 | [8 производственных сценариев](#the-8-usecases) | Полная матрица рабочих процессов с аудио, видео, объясняющими роликами и рекламой |
 | 07 | [Начало работы и настройка](#getting-started--setup) | Предварительные требования, настройка `<TOOLS_ROOT>` и инициализация окружения |
 | 08 | [Справочник CLI и команды](#cli-reference--commands) | Пошаговые команды CLI для `doctor`, `modes`, `prepare` и `frames` |
@@ -168,28 +165,26 @@ sequenceDiagram
 ### [PERSONA-04] Специалисты по безопасности и соответствию требованиям для корпоративных медиа
 - **Профиль:** Специалисты по соответствию требованиям и информационной безопасности в регулируемых отраслях (здравоохранение, право, банковское дело).
 - **Проблема:** Политики организации или договорные требования могут запрещать отправку собственных записей поставщикам размещённых сервисов расшифровки.
-- **Решение:** По умолчанию используется локальный STT; при выборе `compute.prefer=mac` полная копия входного медиафайла отправляется на настроенный SSH-хост. Выбранный режим должен соответствовать требованиям организации к обработке данных. Также документированы запуск без привилегий через `RunAsInvoker` (`INV-RUNAS-02`), SBOM уровня 1 и формальный SLA ответа на сообщения об уязвимостях в течение 48 часов.
+- **Решение:** По умолчанию используется локальный STT; при выборе `compute.prefer=mac` полная копия входного медиафайла отправляется на настроенный SSH-хост. Выбранный режим должен соответствовать требованиям организации к обработке данных. Также документированы запуск без привилегий через `RunAsInvoker` (`INV-RUNAS-02`), SBOM уровня 1 и целевой SLA ответа на сообщения об уязвимостях в течение 48 часов.
 - **Поисковый запрос с высоким намерением:** `"zero egress video transcription and cutting"`
 
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. Сравнительная матрица альтернатив
+## 5. Свойства в обзоре
 
-Следующая матрица из 10 параметров сопоставляет `ai-media-editor` с традиционными и конкурирующими подходами по документированным инвариантам времени выполнения, область действия которых зависит от выбранного режима:
-
-| Параметр и инвариант | ai-media-editor | Облачный SaaS (Descript / ElevenLabs) | Коммерческие NLE (Premiere / DaVinci) | Обычный CLI / Shell (FFmpeg) | Размещённые API (Whisper API / Google STT) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. Локальная обработка и потоки данных по режимам (`INV-LOCAL-01`)** | :white_check_mark: Локально по умолчанию; SSH STT необязателен | :x: Обязательная загрузка в облако | :warning: Локально (собственная телеметрия) | :white_check_mark: 100% офлайн локально | :x: Обработка во внешнем облаке |
-| **2. Режим пользователя без привилегий (`INV-RUNAS-02`)** | :white_check_mark: Стандартный `RunAsInvoker` | :warning: Браузер / вспомогательное приложение | :warning: Установщик с правами администратора / демон | :white_check_mark: Права пользователя | :white_check_mark: Уровень API-клиента |
-| **3. Защита исходных медиа от изменений (`INV-PREV-03`)** | :white_check_mark: `prepare` сохраняет исходный ввод | :warning: Дублирование медиа в облаке | :white_check_mark: Неразрушающие проекты | :warning: Риск случайной перезаписи | :white_check_mark: Входные медиа сохраняются |
-| **4. Детерминированный синтез (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON и партитура с фиксированным seed | :x: Стохастический дрейф облака | :warning: Сложное состояние проекта | :warning: Неструктурированные выходные данные | :x: Недетерминированная задержка |
-| **5. Проверка имени проекта (`INV-BOUNDARY-05`)** | :white_check_mark: Лексическая проверка имени; это не изоляция файловой системы | :warning: Размещённое облачное хранилище | :warning: Произвольная файловая система | :x: Проверки путей нет | :white_check_mark: Граница облачного арендатора |
-| **6. Подавление мигания окон (`INV-SUBPROC-06`)** | :white_check_mark: Предварительно загруженный `windowsHide` | :heavy_minus_sign: Не применимо (Web UI) | :heavy_minus_sign: Не применимо (GUI рабочего стола) | :x: Мешающие всплески окон консоли | :heavy_minus_sign: Не применимо (HTTP-запросы) |
-| **7. Кроссплатформенная поддержка (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux, macOS с путями для каждой ОС | :warning: Зависимость от браузера | :x: Функции для конкретных ОС | :white_check_mark: POSIX / Windows | :white_check_mark: Кроссплатформенный HTTP |
-| **8. Параллельная работа нескольких агентов (`INV-SYNC-08`)** | :white_check_mark: Дисциплина блокировок и чистое состояние Git | :x: Сеанс SaaS для одного пользователя | :x: Блокировка проекта для одного редактора | :warning: Конфликты параллельной работы | :warning: Узкие места из-за ограничения частоты запросов |
-| **9. Читаемость для агентов и LLM (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, листы миниатюр кадров, `llms.txt` | :x: Закрытый бинарный формат / HTML DOM | :x: Сложные бинарные файлы проектов | :warning: Необработанный текст stdout/stderr | :warning: Только текстовые транскрипты |
-| **10. Согласованный SLA безопасности (`INV-SLA-10`)** | :white_check_mark: Ответ за 48 ч / триаж за 5 дней | :warning: Очередь корпоративной поддержки | :warning: Ежеквартальные коммерческие обновления | :heavy_minus_sign: Скрипты без сопровождения | :warning: Стандартный облачный SLA |
+| Параметр и инвариант | ai-media-editor |
+|---|:---:|
+| **1. Локальная обработка и потоки данных по режимам (`INV-LOCAL-01`)** | :white_check_mark: Локально по умолчанию; SSH STT необязателен |
+| **2. Режим пользователя без привилегий (`INV-RUNAS-02`)** | :white_check_mark: Стандартный `RunAsInvoker` |
+| **3. Защита исходных медиа от изменений (`INV-PREV-03`)** | :white_check_mark: `prepare` сохраняет исходный ввод |
+| **4. Детерминированный синтез (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON и партитура с фиксированным seed |
+| **5. Проверка имени проекта (`INV-BOUNDARY-05`)** | :white_check_mark: Лексическая проверка имени; это не изоляция файловой системы |
+| **6. Подавление мигания окон (`INV-SUBPROC-06`)** | :white_check_mark: Предварительно загруженный `windowsHide` |
+| **7. Кроссплатформенная поддержка (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux, macOS с путями для каждой ОС |
+| **8. Параллельная работа нескольких агентов (`INV-SYNC-08`)** | :white_check_mark: Дисциплина блокировок и чистое состояние Git |
+| **9. Читаемость для агентов и LLM (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, листы миниатюр кадров, `llms.txt` |
+| **10. Согласованный SLA безопасности (`INV-SLA-10`)** | :white_check_mark: Ответ за 48 ч / триаж за 5 дней |
 
 Подробный маркетинговый анализ, поисковые ключевые слова и журнал обнаруживаемости: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
@@ -319,7 +314,7 @@ python -m ai_media_editor.tools.compose_music --selftest
 - **Обязательства по реагированию на уязвимости:**
   - **SLA первичного ответа:** подтверждение получения сообщения об уязвимости в течение 48 часов.
   - **SLA технического триажа:** в течение 5 рабочих дней с оценкой серьёзности.
-  - **Канал для сообщений:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) или напрямую по адресам `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` и `lukas@open-bricks.org`.
+  - **Канал для сообщений:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) или напрямую по адресам `kontakt@lukas-geiger-ai.de`.
   - Полные сведения см. в [`SECURITY.md`](SECURITY.md).
 
 ---
