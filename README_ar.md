@@ -2,13 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="الإصدار 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="حالة CI: ناجح"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="اجتازت الاختبارات"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="المنصات"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="الخصوصية: المعالجة محلية افتراضياً؛ STT عبر SSH اختياري"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="الأمان: دون رفع للصلاحيات"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="اتفاقية مستوى خدمة الأمان"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="تنسيق الشيفرة: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="النظام البيئي: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="المؤسسة الجامعة: open-bricks"></a>
@@ -34,7 +31,7 @@
 | 02 | [مخطط البنية المرئية](#architecture-flowchart) | مخطط طوبولوجيا النظام ذي الطبقات الخمس من استقبال الوسائط الخام إلى التصدير الحتمي |
 | 03 | [تسلسل دورة التنفيذ من البداية إلى النهاية](#end-to-end-execution-lifecycle-sequence) | مخطط تسلسلي يوضح الفحص المسبق وSTT ولوحات معاينة الإطارات وتنفيذ القص |
 | 04 | [الشخصيات المستهدفة وقابلية الاكتشاف](#marketing--target-personas) | 4 ملفات أساسية للمستخدمين (`[PERSONA-01]`–`[PERSONA-04]`) واستعلامات SEO عالية القصد |
-| 05 | [مصفوفة مقارنة البدائل](#comparative-matrix-vs-alternatives) | مصفوفة ميزات من 10 أبعاد مقارنةً بخدمات السحابة وNLE الثقيلة وCLI المباشر وواجهات API المستضافة |
+| 05 | [الخصائص في لمحة](#comparative-matrix-vs-alternatives) | 10 أبعاد |
 | 06 | [حالات الاستخدام الإنتاجية الثماني](#the-8-usecases) | مصفوفة شاملة لسير عمل الصوت والفيديو والمواد التوضيحية والإعلانات |
 | 07 | [البدء والإعداد](#getting-started--setup) | المتطلبات المسبقة وإعداد `<TOOLS_ROOT>` وتهيئة البيئة |
 | 08 | [مرجع CLI والأوامر](#cli-reference--commands) | أوامر CLI خطوة بخطوة لـ `doctor` و`modes` و`prepare` و`frames` |
@@ -168,28 +165,26 @@ sequenceDiagram
 ### [PERSONA-04] مسؤولو أمن الوسائط والامتثال في المؤسسات
 - **الملف:** مسؤولو الامتثال وأمن المعلومات في القطاعات الخاضعة للتنظيم (الرعاية الصحية والقانون والمصارف).
 - **المشكلة:** قد تمنع السياسات التنظيمية أو المتطلبات التعاقدية إرسال التسجيلات الاحتكارية إلى مزودي التفريغ المستضاف.
-- **الحل:** STT المحلي هو الوضع الافتراضي؛ وعند اختيار `compute.prefer=mac` تُرسل نسخة كاملة من ملف الوسائط المُدخل إلى مضيف SSH المُعدّ. ينبغي أن يتوافق الوضع المحدد مع متطلبات المؤسسة للتعامل مع البيانات. كما أن تنفيذ `RunAsInvoker` دون امتيازات (`INV-RUNAS-02`)، وSBOM من المستوى 1، واتفاقية الاستجابة الرسمية للثغرات خلال 48 ساعة موثقة أيضاً.
+- **الحل:** STT المحلي هو الوضع الافتراضي؛ وعند اختيار `compute.prefer=mac` تُرسل نسخة كاملة من ملف الوسائط المُدخل إلى مضيف SSH المُعدّ. ينبغي أن يتوافق الوضع المحدد مع متطلبات المؤسسة للتعامل مع البيانات. كما أن تنفيذ `RunAsInvoker` دون امتيازات (`INV-RUNAS-02`)، وSBOM من المستوى 1، واتفاقية الاستجابة المستهدفة للثغرات خلال 48 ساعة موثقة أيضاً.
 - **استعلام عالي القصد:** `"zero egress video transcription and cutting"`
 
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. مصفوفة مقارنة البدائل
+## 5. الخصائص في لمحة
 
-تقارن المصفوفة التالية ذات الأبعاد العشرة `ai-media-editor` بالأساليب القديمة والمنافسة، باستخدام ثوابت وقت التشغيل الموثقة ضمن نطاق وضع التشغيل المحدد:
-
-| البُعد والثابت | ai-media-editor | SaaS سحابي (Descript / ElevenLabs) | برامج NLE تجارية (Premiere / DaVinci) | CLI / Shell مباشر (FFmpeg) | واجهات API مستضافة (Whisper API / Google STT) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. المحلي أولاً وتدفق البيانات بحسب الوضع (`INV-LOCAL-01`)** | :white_check_mark: محلي افتراضياً؛ STT عبر SSH اختياري | :x: رفع إلزامي إلى السحابة | :warning: محلي (قياس استخدام احتكاري) | :white_check_mark: محلي دون اتصال 100% | :x: معالجة سحابية خارجية |
-| **2. وضع مستخدم دون امتيازات (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` قياسي | :warning: متصفح / تطبيق مساعد | :warning: مُثبّت / خدمة بصلاحيات إدارية | :white_check_mark: صلاحيات المستخدم العادي | :white_check_mark: مستوى عميل API |
-| **3. حماية المصدر دون إتلاف (`INV-PREV-03`)** | :white_check_mark: يحافظ `prepare` على الإدخال الأصلي | :warning: تكرار الوسائط في السحابة | :white_check_mark: مشاريع غير إتلافية | :warning: سهولة الكتابة فوق الملفات بالخطأ | :white_check_mark: الحفاظ على وسائط الإدخال |
-| **4. التوليد الحتمي (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON ومقطوعة موسيقية ببذرة ثابتة | :x: تغيّر احتمالي في نتائج السحابة | :warning: حالة مشروع معقدة | :warning: مخرجات غير منظمة | :x: زمن استجابة غير حتمي |
-| **5. التحقق من اسم المشروع (`INV-BOUNDARY-05`)** | :white_check_mark: فحص نصّي للاسم؛ ليس سياجاً لنظام الملفات | :warning: حاوية سحابية مستضافة | :warning: نظام ملفات اعتباطي | :x: لا يوجد تحقق من المسار | :white_check_mark: حدّ المستأجر السحابي |
-| **6. منع وميض النوافذ (`INV-SUBPROC-06`)** | :white_check_mark: تحميل مسبق لـ `windowsHide` | :heavy_minus_sign: لا ينطبق (واجهة ويب) | :heavy_minus_sign: لا ينطبق (واجهة سطح مكتب) | :x: ومضات مزعجة لوحدة التحكم | :heavy_minus_sign: لا ينطبق (طلبات HTTP) |
-| **7. دعم الأنظمة المتعددة (`INV-PARITY-07`)** | :white_check_mark: Windows وLinux وmacOS مع مسارات خاصة بكل نظام | :warning: يعتمد على المتصفح | :x: ميزات خاصة بنظام التشغيل | :white_check_mark: POSIX / Windows | :white_check_mark: HTTP متعدد المنصات |
-| **8. التزامن متعدد الوكلاء (`INV-SYNC-08`)** | :white_check_mark: انضباط الأقفال ونظافة Git | :x: جلسة SaaS لمستخدم واحد | :x: أقفال مشروع لمحرر واحد | :warning: تعارضات التزامن | :warning: اختناقات حدود المعدل |
-| **9. قابلية القراءة للوكلاء وLLM (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON ولوحات معاينة الإطارات و`llms.txt` | :x: ملفات ثنائية مغلقة / DOM HTML | :x: ملفات مشروع ثنائية معقدة | :warning: نص خام عبر stdout/stderr | :warning: نصوص مفرغة فقط |
-| **10. اتفاقية خدمة أمنية منسقة (`INV-SLA-10`)** | :white_check_mark: استجابة خلال 48 ساعة / فرز خلال 5 أيام | :warning: طابور دعم المؤسسات | :warning: تحديثات تجارية ربع سنوية | :heavy_minus_sign: سكربتات غير مُصانة | :warning: اتفاقية مستوى الخدمة السحابية القياسية |
+| البُعد والثابت | ai-media-editor |
+|---|:---:|
+| **1. المحلي أولاً وتدفق البيانات بحسب الوضع (`INV-LOCAL-01`)** | :white_check_mark: محلي افتراضياً؛ STT عبر SSH اختياري |
+| **2. وضع مستخدم دون امتيازات (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` قياسي |
+| **3. حماية المصدر دون إتلاف (`INV-PREV-03`)** | :white_check_mark: يحافظ `prepare` على الإدخال الأصلي |
+| **4. التوليد الحتمي (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON ومقطوعة موسيقية ببذرة ثابتة |
+| **5. التحقق من اسم المشروع (`INV-BOUNDARY-05`)** | :white_check_mark: فحص نصّي للاسم؛ ليس سياجاً لنظام الملفات |
+| **6. منع وميض النوافذ (`INV-SUBPROC-06`)** | :white_check_mark: تحميل مسبق لـ `windowsHide` |
+| **7. دعم الأنظمة المتعددة (`INV-PARITY-07`)** | :white_check_mark: Windows وLinux وmacOS مع مسارات خاصة بكل نظام |
+| **8. التزامن متعدد الوكلاء (`INV-SYNC-08`)** | :white_check_mark: انضباط الأقفال ونظافة Git |
+| **9. قابلية القراءة للوكلاء وLLM (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON ولوحات معاينة الإطارات و`llms.txt` |
+| **10. اتفاقية خدمة أمنية منسقة (`INV-SLA-10`)** | :white_check_mark: استجابة خلال 48 ساعة / فرز خلال 5 أيام |
 
 تحليل التسويق التفصيلي وكلمات البحث وسجل الاكتشاف: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
@@ -316,10 +311,10 @@ python -m ai_media_editor.tools.compose_music --selftest
 
 - **المعالجة المحلية أولاً**: STT المحلي هو الوضع الافتراضي، لكن الكود لا يفرض إبقاء تحميل النماذج دون اتصال. عند `compute.prefer=mac` تُرسل نسخة كاملة من ملف الوسائط المُدخل إلى مضيف SSH المُعدّ؛ كما يُرسل رمز HF المُعدّ.
 - **التعامل مع الوسائط الحساسة**: يترك `prepare` التسجيل الأصلي في مسار الإدخال دون تغيير، وينسخه إلى `projects/<name>/`. قد يُخزن الصوت المؤقت في مجلد النظام المؤقت. ويخزن الوضع البعيد نسخة عمل في `workdir` المُعدّ على SSH؛ وتُجرى محاولة للتنظيف داخل كتلة `finally`، لكن لا يُتحقق من نجاحها.
-- **التزام الاستجابة للثغرات:**
+- **أهداف الاستجابة للثغرات:**
   - **اتفاقية الاستجابة الأولية:** تأكيد استلام تقارير الثغرات المقدمة خلال 48 ساعة.
   - **اتفاقية الفرز الفني:** خلال 5 أيام عمل مع تقييم مستوى الخطورة.
-  - **قناة الإبلاغ:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) أو مباشرةً عبر البريد إلى `security@open-bricks.org` و`security@ellmos.ai` و`support@lukasgeiger.com` و`lukas@open-bricks.org`.
+  - **قناة الإبلاغ:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) أو مباشرةً عبر البريد إلى `kontakt@lukas-geiger-ai.de`.
   - للتفاصيل الكاملة، راجع [`SECURITY.md`](SECURITY.md).
 
 ---

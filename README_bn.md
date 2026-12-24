@@ -2,13 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="সংস্করণ 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI অবস্থা"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="পরীক্ষায় সফল"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="প্ল্যাটফর্মসমূহ"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="গোপনীয়তা: ডিফল্টভাবে স্থানীয়-প্রথম; ঐচ্ছিক SSH STT"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="নিরাপত্তা: সাধারণ ব্যবহারকারী হিসেবে চলে; প্রশাসনিক অধিকার লাগে না"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="নিরাপত্তা SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="কোড শৈলী: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="ইকোসিস্টেম: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="ছাতাসংস্থা: open-bricks"></a>
@@ -34,7 +31,7 @@
 | 02 | [দৃশ্যমান স্থাপত্যের প্রবাহচিত্র](#architecture-flowchart) | কাঁচা মিডিয়া গ্রহণ থেকে ডিটারমিনিস্টিক রপ্তানি পর্যন্ত 5-স্তরীয় সিস্টেম বিন্যাসের চিত্র |
 | 03 | [শুরু থেকে শেষ পর্যন্ত কার্যপ্রবাহের ক্রম](#end-to-end-execution-lifecycle-sequence) | প্রি-ফ্লাইট, STT, ফ্রেম-থাম্বনেইল শিট এবং কাট সম্পাদনের ক্রমচিত্র |
 | 04 | [লক্ষ্য ব্যবহারকারী ও সহজে খুঁজে পাওয়া](#marketing--target-personas) | 4টি মূল ব্যবহারকারী-প্রোফাইল (`[PERSONA-01]`–`[PERSONA-04]`) এবং উচ্চ-অভিপ্রায়ের SEO অনুসন্ধান |
-| 05 | [বিকল্পগুলোর সঙ্গে তুলনামূলক সারণি](#comparative-matrix-vs-alternatives) | ক্লাউড SaaS, পূর্ণাঙ্গ NLE, সরাসরি CLI ও হোস্টেড API-র সঙ্গে 10-মাত্রার বৈশিষ্ট্য তুলনা |
+| 05 | [এক নজরে বৈশিষ্ট্য](#comparative-matrix-vs-alternatives) | 10টি মাত্রা |
 | 06 | [8টি উৎপাদন ব্যবহারের ধরন](#the-8-usecases) | অডিও, ভিডিও, ব্যাখ্যামূলক ভিডিও এবং বিজ্ঞাপনের কাজের পূর্ণ সারণি |
 | 07 | [শুরু ও সেটআপ](#getting-started--setup) | পূর্বশর্ত, `<TOOLS_ROOT>` কনফিগারেশন এবং পরিবেশ প্রস্তুতি |
 | 08 | [CLI নির্দেশিকা ও কমান্ড](#cli-reference--commands) | `doctor`, `modes`, `prepare` এবং `frames`-এর ধাপে ধাপে CLI কমান্ড |
@@ -168,28 +165,26 @@ sequenceDiagram
 ### [PERSONA-04] প্রতিষ্ঠানের মিডিয়া নিরাপত্তা ও নিয়মপালন কর্মকর্তা
 - **প্রোফাইল:** স্বাস্থ্যসেবা, আইন ও ব্যাংকিংয়ের মতো নিয়ন্ত্রিত খাতে নিয়মপালন এবং তথ্য-নিরাপত্তা কর্মকর্তা।
 - **সমস্যা:** প্রতিষ্ঠানের নীতি বা চুক্তির শর্তে নিজস্ব রেকর্ডিং হোস্টেড ট্রান্সক্রিপশন-সেবা প্রদানকারীর কাছে পাঠানো নিষিদ্ধ হতে পারে।
-- **সমাধান:** ডিফল্টে স্থানীয় STT; `compute.prefer=mac` বেছে নিলে সম্পূর্ণ ইনপুট মিডিয়া ফাইলের কপি নির্ধারিত SSH হোস্টে পাঠানো হয়। নির্বাচিত মোড প্রতিষ্ঠানের ডেটা-ব্যবস্থাপনা নীতির সঙ্গে সামঞ্জস্যপূর্ণ হওয়া উচিত। সাধারণ ব্যবহারকারী হিসেবে `RunAsInvoker` চালনা (`INV-RUNAS-02`), লেভেল 1 SBOM এবং আনুষ্ঠানিক 48-ঘণ্টার দুর্বলতা-প্রতিক্রিয়া SLA-ও নথিভুক্ত।
+- **সমাধান:** ডিফল্টে স্থানীয় STT; `compute.prefer=mac` বেছে নিলে সম্পূর্ণ ইনপুট মিডিয়া ফাইলের কপি নির্ধারিত SSH হোস্টে পাঠানো হয়। নির্বাচিত মোড প্রতিষ্ঠানের ডেটা-ব্যবস্থাপনা নীতির সঙ্গে সামঞ্জস্যপূর্ণ হওয়া উচিত। সাধারণ ব্যবহারকারী হিসেবে `RunAsInvoker` চালনা (`INV-RUNAS-02`), লেভেল 1 SBOM এবং লক্ষ্যমাত্রার 48-ঘণ্টার দুর্বলতা-প্রতিক্রিয়া SLA-ও নথিভুক্ত।
 - **উচ্চ-অভিপ্রায়ের অনুসন্ধান:** `"zero egress video transcription and cutting"`
 
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. বিকল্পগুলোর সঙ্গে তুলনামূলক সারণি
+## 5. এক নজরে বৈশিষ্ট্য
 
-নিচের 10-মাত্রার সারণিতে নির্বাচিত পরিচালন-পদ্ধতির আওতায় নথিভুক্ত রানটাইম নিয়ম ধরে `ai-media-editor`-কে পুরোনো ও প্রতিদ্বন্দ্বী পদ্ধতির সঙ্গে তুলনা করা হয়েছে:
-
-| মাত্রা ও নিয়ম | ai-media-editor | ক্লাউড SaaS (Descript / ElevenLabs) | বাণিজ্যিক NLE (Premiere / DaVinci) | সরাসরি CLI / শেল (FFmpeg) | হোস্টেড API (Whisper API / Google STT) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. স্থানীয়-প্রথম ও মোড-নির্দিষ্ট ডেটা প্রবাহ (`INV-LOCAL-01`)** | :white_check_mark: ডিফল্টে স্থানীয়; ঐচ্ছিক SSH STT | :x: ক্লাউডে বাধ্যতামূলক আপলোড | :warning: স্থানীয় (মালিকানাধীন টেলিমেট্রি) | :white_check_mark: 100% অফলাইন স্থানীয় | :x: বাইরের ক্লাউডে প্রক্রিয়াকরণ |
-| **2. সাধারণ ব্যবহারকারীর অধিকার (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` সাধারণ ব্যবহারকারী | :warning: ব্রাউজার / সহায়ক অ্যাপ | :warning: প্রশাসনিক ইনস্টলার / ডেমন | :white_check_mark: ব্যবহারকারীর অধিকার | :white_check_mark: API ক্লায়েন্ট পর্যায় |
-| **3. মূল ইনপুটের অক্ষততা (`INV-PREV-03`)** | :white_check_mark: `prepare` মূল ইনপুট অপরিবর্তিত রাখে | :warning: ক্লাউডে মিডিয়ার অনুলিপি | :white_check_mark: অ-ধ্বংসাত্মক প্রকল্প | :warning: অসাবধানতায় সহজে মুছে/ওভাররাইট হতে পারে | :white_check_mark: ইনপুট মিডিয়া অক্ষত |
-| **4. ডিটারমিনিস্টিক সংশ্লেষ (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON ও স্থির seed-সহ সংগীতের স্বরলিপি | :x: ক্লাউডে এলোমেলো পরিবর্তন | :warning: জটিল প্রকল্প-অবস্থা | :warning: অসংগঠিত আউটপুট | :x: অনির্ধারিত বিলম্ব |
-| **5. প্রকল্প-নামের যাচাই (`INV-BOUNDARY-05`)** | :white_check_mark: নামের লেক্সিক্যাল পরীক্ষা; ফাইলসিস্টেম-স্তরের স্যান্ডবক্স নয় | :warning: হোস্ট করা ক্লাউড স্টোরেজ | :warning: নির্বিচার ফাইলসিস্টেম | :x: পাথ যাচাই নেই | :white_check_mark: ক্লাউড টেন্যান্টের সীমানা |
-| **6. কনসোল উইন্ডোর ঝলক দমন (`INV-SUBPROC-06`)** | :white_check_mark: আগে থেকে লোড করা `windowsHide` | :heavy_minus_sign: প্রযোজ্য নয় (ওয়েব UI) | :heavy_minus_sign: প্রযোজ্য নয় (ডেস্কটপ GUI) | :x: বিরক্তিকর কনসোল ঝলক | :heavy_minus_sign: প্রযোজ্য নয় (HTTP অনুরোধ) |
-| **7. বহু-OS সমর্থন (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux, macOS—OS-নির্দিষ্ট পাথসহ | :warning: ব্রাউজার-নির্ভর | :x: OS-নির্দিষ্ট বৈশিষ্ট্য | :white_check_mark: POSIX / Windows | :white_check_mark: বহু-প্ল্যাটফর্ম HTTP |
-| **8. বহু-এজেন্ট সমসাময়িক কাজ (`INV-SYNC-08`)** | :white_check_mark: লক শৃঙ্খলা ও পরিচ্ছন্ন Git | :x: একক-ব্যবহারকারী SaaS সেশন | :x: একক-সম্পাদকের প্রকল্প-লক | :warning: সমসাময়িক কাজের সংঘাত | :warning: অনুরোধ-সীমার বাধা |
-| **9. এজেন্ট ও LLM পাঠযোগ্যতা (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, ফ্রেম-থাম্বনেইল শিট, `llms.txt` | :x: বন্ধ বাইনারি / HTML DOM | :x: জটিল বাইনারি প্রকল্প-ফাইল | :warning: কাঁচা টেক্সট stdout/stderr | :warning: কেবল পাঠ্য ট্রান্সক্রিপ্ট |
-| **10. সমন্বিত নিরাপত্তা SLA (`INV-SLA-10`)** | :white_check_mark: 48h সাড়া / 5d ট্রায়াজ | :warning: প্রতিষ্ঠানের সহায়তা-সারি | :warning: ত্রৈমাসিক বাণিজ্যিক আপডেট | :heavy_minus_sign: রক্ষণাবেক্ষণহীন স্ক্রিপ্ট | :warning: সাধারণ ক্লাউড SLA |
+| মাত্রা ও নিয়ম | ai-media-editor |
+|---|:---:|
+| **1. স্থানীয়-প্রথম ও মোড-নির্দিষ্ট ডেটা প্রবাহ (`INV-LOCAL-01`)** | :white_check_mark: ডিফল্টে স্থানীয়; ঐচ্ছিক SSH STT |
+| **2. সাধারণ ব্যবহারকারীর অধিকার (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` সাধারণ ব্যবহারকারী |
+| **3. মূল ইনপুটের অক্ষততা (`INV-PREV-03`)** | :white_check_mark: `prepare` মূল ইনপুট অপরিবর্তিত রাখে |
+| **4. ডিটারমিনিস্টিক সংশ্লেষ (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON ও স্থির seed-সহ সংগীতের স্বরলিপি |
+| **5. প্রকল্প-নামের যাচাই (`INV-BOUNDARY-05`)** | :white_check_mark: নামের লেক্সিক্যাল পরীক্ষা; ফাইলসিস্টেম-স্তরের স্যান্ডবক্স নয় |
+| **6. কনসোল উইন্ডোর ঝলক দমন (`INV-SUBPROC-06`)** | :white_check_mark: আগে থেকে লোড করা `windowsHide` |
+| **7. বহু-OS সমর্থন (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux, macOS—OS-নির্দিষ্ট পাথসহ |
+| **8. বহু-এজেন্ট সমসাময়িক কাজ (`INV-SYNC-08`)** | :white_check_mark: লক শৃঙ্খলা ও পরিচ্ছন্ন Git |
+| **9. এজেন্ট ও LLM পাঠযোগ্যতা (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, ফ্রেম-থাম্বনেইল শিট, `llms.txt` |
+| **10. সমন্বিত নিরাপত্তা SLA (`INV-SLA-10`)** | :white_check_mark: 48h সাড়া / 5d ট্রায়াজ |
 
 বিস্তারিত বিপণন বিশ্লেষণ, অনুসন্ধান-কীওয়ার্ড এবং খুঁজে পাওয়ার লগ: [`MARKETING-LOG.txt`](MARKETING-LOG.txt)।
 
@@ -316,10 +311,10 @@ Halloween Window Projection উৎপাদন-পাইপলাইন (`T-2026
 
 - **স্থানীয়-প্রথম প্রক্রিয়াকরণ:** ডিফল্টে স্থানীয় STT চলে, তবে মডেল লোডিং অফলাইন হওয়া কোডে বাধ্যতামূলক নয়। `compute.prefer=mac` হলে সম্পূর্ণ ইনপুট মিডিয়া ফাইলের কপি নির্ধারিত SSH হোস্টে পাঠানো হয়; কনফিগার করা HF token-ও পাঠানো হয়।
 - **সংবেদনশীল মিডিয়া সামলানো:** `prepare` মূল রেকর্ডিংকে তার ইনপুট পাথে অপরিবর্তিত রেখে `projects/<name>/`-এর নিচে কপি করে। সাময়িক অডিও OS-এর অস্থায়ী ফোল্ডার ব্যবহার করতে পারে। দূরবর্তী মোড কনফিগার করা SSH `workdir`-এ কাজের কপি রাখে; `finally` ব্লকে পরিষ্কারের চেষ্টা হয়, কিন্তু সফলতা যাচাই করা হয় না।
-- **দুর্বলতা-প্রতিক্রিয়া অঙ্গীকার:**
+- **দুর্বলতা-প্রতিক্রিয়া লক্ষ্য:**
   - **প্রাথমিক সাড়া SLA:** জমা দেওয়া দুর্বলতা-রিপোর্ট নিশ্চিত করতে 48 ঘণ্টার মধ্যে সাড়া।
   - **প্রযুক্তিগত ট্রায়াজ SLA:** গুরুত্ব মূল্যায়নসহ 5 কর্মদিবসের মধ্যে।
-  - **রিপোর্টের মাধ্যম:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) অথবা `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` এবং `lukas@open-bricks.org`-এ সরাসরি ইমেইল।
+  - **রিপোর্টের মাধ্যম:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) অথবা `kontakt@lukas-geiger-ai.de`-এ সরাসরি ইমেইল।
   - সম্পূর্ণ বিবরণের জন্য [`SECURITY.md`](SECURITY.md) দেখুন।
 
 ---

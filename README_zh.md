@@ -2,13 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="版本 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI 状态"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="测试通过"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="平台"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="隐私：默认本地优先；可选 SSH STT"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="安全：不提权运行"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="安全响应 SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="代码风格：Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="生态：ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="伞形组织：open-bricks"></a>
@@ -34,7 +31,7 @@
 | 02 | [可视化架构流程图](#architecture-flowchart) | 从原始媒体接收至确定性导出的五层系统拓扑图 |
 | 03 | [端到端执行生命周期时序](#end-to-end-execution-lifecycle-sequence) | 展示预检、STT、帧缩略图总览和剪辑执行的时序图 |
 | 04 | [目标用户画像与可发现性](#marketing--target-personas) | 4 个核心用户画像（`[PERSONA-01]`–`[PERSONA-04]`）及高意图 SEO 搜索词 |
-| 05 | [与替代方案的对比矩阵](#comparative-matrix-vs-alternatives) | 从 10 个维度对比云端 SaaS、重型 NLE、原始 CLI 和托管 API |
+| 05 | [特性一览](#comparative-matrix-vs-alternatives) | 10 个维度 |
 | 06 | [8 个生产用例](#the-8-usecases) | 音频、视频、讲解视频和广告工作流的完整矩阵 |
 | 07 | [入门与设置](#getting-started--setup) | 前置条件、`<TOOLS_ROOT>` 配置和环境初始化 |
 | 08 | [CLI 参考与命令](#cli-reference--commands) | `doctor`、`modes`、`prepare` 和 `frames` 的分步 CLI 命令 |
@@ -168,28 +165,26 @@ sequenceDiagram
 ### [PERSONA-04] 企业媒体安全与合规负责人
 - **画像：** 医疗、法律、银行等受监管行业的合规与信息安全负责人。
 - **痛点：** 组织政策或合同要求可能禁止将专有录音发送给托管式转写服务商。
-- **方案：** 默认使用本地 STT；选择 `compute.prefer=mac` 时，会将完整的输入媒体文件副本发送至配置的 SSH 主机。所选模式应符合组织的数据处理要求。此外，文档还说明了通过 `RunAsInvoker` 实现的非特权运行（`INV-RUNAS-02`）、一级 SBOM，以及正式的 48 小时漏洞响应 SLA。
+- **方案：** 默认使用本地 STT；选择 `compute.prefer=mac` 时，会将完整的输入媒体文件副本发送至配置的 SSH 主机。所选模式应符合组织的数据处理要求。此外，文档还说明了通过 `RunAsInvoker` 实现的非特权运行（`INV-RUNAS-02`）、一级 SBOM，以及 48 小时漏洞响应 SLA 目标。
 - **高意图搜索词：** `"zero egress video transcription and cutting"`
 
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. 与替代方案的对比矩阵
+## 5. 特性一览
 
-以下 10 维矩阵根据有文档记录、且适用范围取决于所选运行模式的不变量，对比 `ai-media-editor` 与旧式及竞争方案：
-
-| 维度与不变量 | ai-media-editor | 云端 SaaS（Descript / ElevenLabs） | 商业 NLE（Premiere / DaVinci） | 原始 CLI / Shell（FFmpeg） | 托管 API（Whisper API / Google STT） |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. 本地优先与按模式划分的数据流（`INV-LOCAL-01`）** | :white_check_mark: 默认本地；可选 SSH STT | :x: 强制上传至云端 | :warning: 本地（专有遥测） | :white_check_mark: 100% 离线本地 | :x: 外部云端处理 |
-| **2. 非特权用户模式（`INV-RUNAS-02`）** | :white_check_mark: 标准 `RunAsInvoker` | :warning: 浏览器 / 辅助应用 | :warning: 管理员安装器 / 守护进程 | :white_check_mark: 用户权限 | :white_check_mark: API 客户端级别 |
-| **3. 非破坏性源媒体保护（`INV-PREV-03`）** | :white_check_mark: `prepare` 保留原始输入 | :warning: 云端媒体复制 | :white_check_mark: 非破坏性项目 | :warning: 容易意外覆盖 | :white_check_mark: 输入媒体保留 |
-| **4. 确定性合成（`INV-DETERM-04`）** | :white_check_mark: Scribe JSON 与固定随机种子的乐谱 | :x: 云端随机漂移 | :warning: 复杂的项目状态 | :warning: 无结构输出 | :x: 延迟不确定 |
-| **5. 项目名称校验（`INV-BOUNDARY-05`）** | :white_check_mark: 名称词法检查；不是文件系统沙箱 | :warning: 托管云存储桶 | :warning: 任意文件系统 | :x: 不校验路径 | :white_check_mark: 云端租户边界 |
-| **6. 抑制窗口闪烁（`INV-SUBPROC-06`）** | :white_check_mark: 预加载 `windowsHide` | :heavy_minus_sign: 不适用（Web UI） | :heavy_minus_sign: 不适用（桌面 GUI） | :x: 控制台窗口频繁闪现 | :heavy_minus_sign: 不适用（HTTP 请求） |
-| **7. 跨平台支持（`INV-PARITY-07`）** | :white_check_mark: Windows、Linux、macOS，使用各操作系统对应的路径 | :warning: 取决于浏览器 | :x: 操作系统专属功能 | :white_check_mark: POSIX / Windows | :white_check_mark: 跨平台 HTTP |
-| **8. 多智能体并发（`INV-SYNC-08`）** | :white_check_mark: 锁纪律与干净的 Git 状态 | :x: 单用户 SaaS 会话 | :x: 单编辑器项目锁 | :warning: 并发冲突 | :warning: 速率限制瓶颈 |
-| **9. 智能体与 LLM 可读性（`INV-DOCS-09`）** | :white_check_mark: Scribe JSON、帧缩略图总览、`llms.txt` | :x: 封闭二进制 / HTML DOM | :x: 复杂二进制项目文件 | :warning: 原始 stdout/stderr 文本 | :warning: 仅有文本转写 |
-| **10. 协调式安全 SLA（`INV-SLA-10`）** | :white_check_mark: 48 小时响应 / 5 天分级处置 | :warning: 企业支持队列 | :warning: 季度商业更新 | :heavy_minus_sign: 无人维护的脚本 | :warning: 标准云端 SLA |
+| 维度与不变量 | ai-media-editor |
+|---|:---:|
+| **1. 本地优先与按模式划分的数据流（`INV-LOCAL-01`）** | :white_check_mark: 默认本地；可选 SSH STT |
+| **2. 非特权用户模式（`INV-RUNAS-02`）** | :white_check_mark: 标准 `RunAsInvoker` |
+| **3. 非破坏性源媒体保护（`INV-PREV-03`）** | :white_check_mark: `prepare` 保留原始输入 |
+| **4. 确定性合成（`INV-DETERM-04`）** | :white_check_mark: Scribe JSON 与固定随机种子的乐谱 |
+| **5. 项目名称校验（`INV-BOUNDARY-05`）** | :white_check_mark: 名称词法检查；不是文件系统沙箱 |
+| **6. 抑制窗口闪烁（`INV-SUBPROC-06`）** | :white_check_mark: 预加载 `windowsHide` |
+| **7. 跨平台支持（`INV-PARITY-07`）** | :white_check_mark: Windows、Linux、macOS，使用各操作系统对应的路径 |
+| **8. 多智能体并发（`INV-SYNC-08`）** | :white_check_mark: 锁纪律与干净的 Git 状态 |
+| **9. 智能体与 LLM 可读性（`INV-DOCS-09`）** | :white_check_mark: Scribe JSON、帧缩略图总览、`llms.txt` |
+| **10. 协调式安全 SLA（`INV-SLA-10`）** | :white_check_mark: 48 小时响应 / 5 天分级处置 |
 
 详细的营销分析、搜索关键词和发现日志：[`MARKETING-LOG.txt`](MARKETING-LOG.txt)。
 
@@ -316,10 +311,10 @@ MIDI 导出可使用专业音源进行无损渲染：
 
 - **默认本地处理：** 本地 STT 是默认方式，但模型加载并未被强制限制为离线。选择 `compute.prefer=mac` 时，会将完整的输入媒体文件副本发送到配置的 SSH 主机；任何已配置的 HF Token 也会一并发送。
 - **敏感媒体处理：** `prepare` 会保留输入路径中的原始录音，并将副本放入 `projects/<name>/`。临时音频可能位于操作系统临时目录。远程模式会在配置的 SSH `workdir` 中存放工作副本；会在 `finally` 块中尝试清理，但不验证是否成功。
-- **漏洞响应承诺：**
+- **漏洞响应目标：**
   - **初步响应 SLA：** 在 48 小时内确认收到已提交的漏洞报告。
   - **技术分诊 SLA：** 在 5 个工作日内进行严重性评估。
-  - **报告渠道：** [GitHub 安全公告](https://github.com/open201miles/ai-media-editor/security/advisories)或直接发送邮件至 `security@open-bricks.org`、`security@ellmos.ai`、`support@lukasgeiger.com` 和 `lukas@open-bricks.org`。
+  - **报告渠道：** [GitHub 安全公告](https://github.com/open201miles/ai-media-editor/security/advisories)或直接发送邮件至 `kontakt@lukas-geiger-ai.de`。
   - 完整详情请参阅 [`SECURITY.md`](SECURITY.md)。
 
 ---
