@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="جاهز لاستخدام LLM"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="مرفق SBOM نصي من المستوى 1"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="الإسناد: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="تاريخ آخر مراجعة"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="الترخيص: MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [القدرات الأساسية](#key-capabilities) | قدرات المنسّق الأساسية، وتوجيه STT المحلي، ومجموعة أدوات الوكلاء |
 | 02 | [مخطط البنية المرئية](#architecture-flowchart) | مخطط طوبولوجيا النظام ذي الطبقات الخمس من استقبال الوسائط الخام إلى التصدير الحتمي |
 | 03 | [تسلسل دورة التنفيذ من البداية إلى النهاية](#end-to-end-execution-lifecycle-sequence) | مخطط تسلسلي يوضح الفحص المسبق وSTT ولوحات معاينة الإطارات وتنفيذ القص |
-| 04 | [الشخصيات المستهدفة وقابلية الاكتشاف](#marketing--target-personas) | 4 ملفات أساسية للمستخدمين (`[PERSONA-01]`–`[PERSONA-04]`) واستعلامات SEO عالية القصد |
+| 04 | [الشخصيات المستهدفة وقابلية الاكتشاف](#marketing--target-personas) | 4 ملفات أساسية للمستخدمين (`[PERSONA-01]`–`[PERSONA-04]`) |
 | 05 | [الخصائص في لمحة](#comparative-matrix-vs-alternatives) | 10 أبعاد |
 | 06 | [حالات الاستخدام الإنتاجية الثماني](#the-8-usecases) | مصفوفة شاملة لسير عمل الصوت والفيديو والمواد التوضيحية والإعلانات |
 | 07 | [البدء والإعداد](#getting-started--setup) | المتطلبات المسبقة وإعداد `<TOOLS_ROOT>` وتهيئة البيئة |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **الملف:** مهندسو برمجيات يصممون تدفقات عمل متعددة الوكلاء (Claude Code وGemini/Antigravity وCodex CLI وKimi Code) لإنتاج الوسائط المستقل.
 - **المشكلة:** تفرض خدمات STT السحابية الاحتكارية حدوداً لمعدلات طلبات API، وتتطلب أتمتة متصفح هشة، وتعرّض الوسائط السرية غير المنشورة لمورّدين خارجيين.
 - **الحل:** تنسيق عبر CLI فقط، وإنشاء حتمي لمخطط Scribe JSON، ومرشحات قص عند الصمت، ولوحات معاينة للإطارات ذات طوابع زمنية يمكن لنماذج LLM متعددة الوسائط استيعابها مباشرة.
-- **استعلام عالي القصد:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] صناع البودكاست ومنشئو المحتوى المعتمدون على المحلي أولاً
 - **الملف:** صناع بودكاست مستقلون ومحاورون ومنشئو محتوى يديرون إصدارات أسبوعية للصوت والفيديو.
 - **المشكلة:** تكاليف الاشتراك الشهري الباهظة لخدمات تحرير SaaS السحابية (Descript وRiverside)، وبطء رفع التسجيلات التي يتجاوز حجمها عدة غيغابايت.
 - **الحل:** تفريغ faster-whisper في الوضع المحلي، ومسارات صوت منفصلة للمتحدثين، واقتطاع الصمت آلياً، وإنشاء فيديو غلاف متحرك إجرائياً. لا يفرض الكود إبقاء تحميل النماذج دون اتصال.
-- **استعلام عالي القصد:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] مهندسو فيديو الذكاء الاصطناعي والرسوم المتحركة
 - **الملف:** مطورو الواجهة الأمامية ومصممو الحركة الذين يؤتمتون أصول الفيديو المرئية ذات العلامة التجارية.
 - **المشكلة:** تفتقر برامج NLE التقليدية (Premiere وAfter Effects) إلى واجهات برمجية واضحة ولا تستطيع تصيير الرسوم المتحركة مباشرةً من رموز تصميم CSS/HTML.
 - **الحل:** يحول تكامل Hyperframes المباشر مكونات HTML/CSS/JavaScript إلى رسوم متحركة بصيغة MP4 بمعدل 60 إطاراً/ثانية، مع منع وميض نافذة وحدة التحكم في Windows.
-- **استعلام عالي القصد:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] مسؤولو أمن الوسائط والامتثال في المؤسسات
 - **الملف:** مسؤولو الامتثال وأمن المعلومات في القطاعات الخاضعة للتنظيم (الرعاية الصحية والقانون والمصارف).
 - **المشكلة:** قد تمنع السياسات التنظيمية أو المتطلبات التعاقدية إرسال التسجيلات الاحتكارية إلى مزودي التفريغ المستضاف.
 - **الحل:** STT المحلي هو الوضع الافتراضي؛ وعند اختيار `compute.prefer=mac` تُرسل نسخة كاملة من ملف الوسائط المُدخل إلى مضيف SSH المُعدّ. ينبغي أن يتوافق الوضع المحدد مع متطلبات المؤسسة للتعامل مع البيانات. كما أن تنفيذ `RunAsInvoker` دون امتيازات (`INV-RUNAS-02`)، وSBOM من المستوى 1، واتفاقية الاستجابة المستهدفة للثغرات خلال 48 ساعة موثقة أيضاً.
-- **استعلام عالي القصد:** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. التزامن متعدد الوكلاء (`INV-SYNC-08`)** | :white_check_mark: انضباط الأقفال ونظافة Git |
 | **9. قابلية القراءة للوكلاء وLLM (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON ولوحات معاينة الإطارات و`llms.txt` |
 | **10. اتفاقية خدمة أمنية منسقة (`INV-SLA-10`)** | :white_check_mark: استجابة خلال 48 ساعة / فرز خلال 5 أيام |
-
-تحليل التسويق التفصيلي وكلمات البحث وسجل الاكتشاف: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
 ---
 
@@ -374,19 +367,6 @@ python editor.py modes
 
 يمكن لزواحف LLM ومساعدات البرمجة ووكلاء الفهرسة الآلية تحليل سياق المستودع مباشرةً عبر [`llms.txt`](llms.txt).
 
-عبارات البحث الأساسية:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -424,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)

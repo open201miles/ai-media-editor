@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM 就绪"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="一级 SBOM 文本清单"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="署名：NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="最后检查"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="许可证：MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [核心能力](#key-capabilities) | 编排器的核心能力、本地 STT 路由和智能体工具栈 |
 | 02 | [可视化架构流程图](#architecture-flowchart) | 从原始媒体接收至确定性导出的五层系统拓扑图 |
 | 03 | [端到端执行生命周期时序](#end-to-end-execution-lifecycle-sequence) | 展示预检、STT、帧缩略图总览和剪辑执行的时序图 |
-| 04 | [目标用户画像与可发现性](#marketing--target-personas) | 4 个核心用户画像（`[PERSONA-01]`–`[PERSONA-04]`）及高意图 SEO 搜索词 |
+| 04 | [目标用户画像与可发现性](#marketing--target-personas) | 4 个核心用户画像（`[PERSONA-01]`–`[PERSONA-04]`） |
 | 05 | [特性一览](#comparative-matrix-vs-alternatives) | 10 个维度 |
 | 06 | [8 个生产用例](#the-8-usecases) | 音频、视频、讲解视频和广告工作流的完整矩阵 |
 | 07 | [入门与设置](#getting-started--setup) | 前置条件、`<TOOLS_ROOT>` 配置和环境初始化 |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **画像：** 设计多智能体工作流（Claude Code、Gemini/Antigravity、Codex CLI、Kimi Code）以实现自主媒体制作的软件工程师。
 - **痛点：** 专有云端 STT 服务会施加 API 速率限制、需要脆弱的浏览器自动化，并将尚未发布的机密媒体暴露给外部供应商。
 - **方案：** 纯 CLI 编排，确定性生成 Scribe JSON 模式、提供停顿剪辑候选，并生成多模态 LLM 可直接读取的带时间戳的帧缩略图总览。
-- **高意图搜索词：** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] 本地优先的播客创作者
 - **画像：** 独立播客制作人、采访者和创作者，负责每周发布音频/视频内容。
 - **痛点：** 云端剪辑 SaaS（Descript、Riverside）的月订阅费用高昂，数 GB 录音的上传速度也很慢。
 - **方案：** 使用 faster-whisper 在本地模式下转写、按说话人分离音轨、自动裁掉停顿，并以程序方式生成动态封面视频。代码不会强制模型加载必须保持离线。
-- **高意图搜索词：** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] AI 视频与动态图形工程师
 - **画像：** 自动化品牌视觉视频素材的前端开发者和动态图形设计师。
 - **痛点：** 传统 NLE（Premiere、After Effects）缺少简洁的程序化接口，无法直接根据 CSS/HTML 设计令牌渲染动画。
 - **方案：** 直接集成 Hyperframes，将 HTML/CSS/JavaScript 组件转换为 60 fps MP4 动态图形，并抑制 Windows 控制台窗口闪烁。
-- **高意图搜索词：** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] 企业媒体安全与合规负责人
 - **画像：** 医疗、法律、银行等受监管行业的合规与信息安全负责人。
 - **痛点：** 组织政策或合同要求可能禁止将专有录音发送给托管式转写服务商。
 - **方案：** 默认使用本地 STT；选择 `compute.prefer=mac` 时，会将完整的输入媒体文件副本发送至配置的 SSH 主机。所选模式应符合组织的数据处理要求。此外，文档还说明了通过 `RunAsInvoker` 实现的非特权运行（`INV-RUNAS-02`）、一级 SBOM，以及 48 小时漏洞响应 SLA 目标。
-- **高意图搜索词：** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. 多智能体并发（`INV-SYNC-08`）** | :white_check_mark: 锁纪律与干净的 Git 状态 |
 | **9. 智能体与 LLM 可读性（`INV-DOCS-09`）** | :white_check_mark: Scribe JSON、帧缩略图总览、`llms.txt` |
 | **10. 协调式安全 SLA（`INV-SLA-10`）** | :white_check_mark: 48 小时响应 / 5 天分级处置 |
-
-详细的营销分析、搜索关键词和发现日志：[`MARKETING-LOG.txt`](MARKETING-LOG.txt)。
 
 ---
 
@@ -374,19 +367,6 @@ Hyperframes 和 Node 子进程通过 `ai_media_editor/tools/hf.cmd` 与 `ai_medi
 
 LLM 爬虫、代码助手和自动索引智能体可直接通过 [`llms.txt`](llms.txt) 解析仓库上下文。
 
-关键搜索短语：
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -424,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)

@@ -109,3 +109,6 @@ Desktop.ini
 desktop.ini
 .idea/
 .vscode/
+
+# Local-only working notes
+/MARKETING-LOG.txt

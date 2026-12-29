@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM-এর জন্য প্রস্তুত"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="লেভেল 1 SBOM পাঠ্য"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="স্বীকৃতি: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="শেষ পরীক্ষা"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="লাইসেন্স: MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [মূল সক্ষমতা](#key-capabilities) | মূল অর্কেস্ট্রেটর সক্ষমতা, স্থানীয় STT রাউটিং এবং এজেন্ট টুলসমূহ |
 | 02 | [দৃশ্যমান স্থাপত্যের প্রবাহচিত্র](#architecture-flowchart) | কাঁচা মিডিয়া গ্রহণ থেকে ডিটারমিনিস্টিক রপ্তানি পর্যন্ত 5-স্তরীয় সিস্টেম বিন্যাসের চিত্র |
 | 03 | [শুরু থেকে শেষ পর্যন্ত কার্যপ্রবাহের ক্রম](#end-to-end-execution-lifecycle-sequence) | প্রি-ফ্লাইট, STT, ফ্রেম-থাম্বনেইল শিট এবং কাট সম্পাদনের ক্রমচিত্র |
-| 04 | [লক্ষ্য ব্যবহারকারী ও সহজে খুঁজে পাওয়া](#marketing--target-personas) | 4টি মূল ব্যবহারকারী-প্রোফাইল (`[PERSONA-01]`–`[PERSONA-04]`) এবং উচ্চ-অভিপ্রায়ের SEO অনুসন্ধান |
+| 04 | [লক্ষ্য ব্যবহারকারী ও সহজে খুঁজে পাওয়া](#marketing--target-personas) | 4টি মূল ব্যবহারকারী-প্রোফাইল (`[PERSONA-01]`–`[PERSONA-04]`) |
 | 05 | [এক নজরে বৈশিষ্ট্য](#comparative-matrix-vs-alternatives) | 10টি মাত্রা |
 | 06 | [8টি উৎপাদন ব্যবহারের ধরন](#the-8-usecases) | অডিও, ভিডিও, ব্যাখ্যামূলক ভিডিও এবং বিজ্ঞাপনের কাজের পূর্ণ সারণি |
 | 07 | [শুরু ও সেটআপ](#getting-started--setup) | পূর্বশর্ত, `<TOOLS_ROOT>` কনফিগারেশন এবং পরিবেশ প্রস্তুতি |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **প্রোফাইল:** স্বয়ংক্রিয় মিডিয়া উৎপাদনের জন্য বহু-এজেন্ট কার্যপ্রবাহ (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) নকশা করা সফটওয়্যার প্রকৌশলী।
 - **সমস্যা:** মালিকানাধীন ক্লাউড STT পরিষেবাগুলো API-র অনুরোধ-সীমা আরোপ করে, ভঙ্গুর ব্রাউজার-স্বয়ংক্রিয়করণ দরকার হয় এবং গোপন অপ্রকাশিত মিডিয়া বাইরের বিক্রেতাদের কাছে পাঠাতে পারে।
 - **সমাধান:** ডিটারমিনিস্টিক Scribe JSON স্কিমা তৈরি, বিরতি ছাঁটার প্রস্তাব এবং সময়চিহ্নযুক্ত ফ্রেম-থাম্বনেইল শিটসহ কেবল CLI-ভিত্তিক সমন্বয়; বহুমাধ্যম-সক্ষম LLM-এ এগুলো সরাসরি ব্যবহার করা যায়।
-- **উচ্চ-অভিপ্রায়ের অনুসন্ধান:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] স্থানীয়-প্রথম পডকাস্টার ও কনটেন্ট নির্মাতা
 - **প্রোফাইল:** সাপ্তাহিক অডিও/ভিডিও প্রকাশনা পরিচালনাকারী স্বাধীন পডকাস্টার, সাক্ষাৎকারগ্রহণকারী এবং নির্মাতা।
 - **সমস্যা:** ক্লাউডে সম্পাদনার SaaS (Descript, Riverside)-এর অত্যধিক মাসিক খরচ এবং বহু-গিগাবাইট রেকর্ডিং আপলোডের ধীরগতি।
 - **সমাধান:** স্থানীয়-মোড faster-whisper ট্রান্সক্রিপশন, আলাদা বক্তার অডিও ট্র্যাক, স্বয়ংক্রিয় বিরতি ছাঁটাই এবং প্রক্রিয়াগত অ্যানিমেটেড কভার ভিডিও তৈরি। মডেল লোডিংকে অফলাইন রাখতেই হবে—এমন বাধ্যবাধকতা কোডে নেই।
-- **উচ্চ-অভিপ্রায়ের অনুসন্ধান:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] AI ভিডিও ও মোশন গ্রাফিক্স প্রকৌশলী
 - **প্রোফাইল:** ব্র্যান্ডেড দৃশ্যমান ভিডিও অ্যাসেট স্বয়ংক্রিয় করা ফ্রন্ট-এন্ড বিকাশকারী ও মোশন ডিজাইনার।
 - **সমস্যা:** প্রচলিত NLE (Premiere, After Effects)-এ পরিষ্কার প্রোগ্রাম্যাটিক ইন্টারফেস নেই, এবং CSS/HTML-এর ডিজাইন-টোকেন থেকে সরাসরি অ্যানিমেশন রেন্ডার করা যায় না।
 - **সমাধান:** সরাসরি Hyperframes সংযোগের মাধ্যমে HTML/CSS/JavaScript কম্পোনেন্টকে 60fps MP4 মোশন গ্রাফিক্সে রূপান্তর, Windows-এ কনসোল উইন্ডোর ঝলক দমনসহ।
-- **উচ্চ-অভিপ্রায়ের অনুসন্ধান:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] প্রতিষ্ঠানের মিডিয়া নিরাপত্তা ও নিয়মপালন কর্মকর্তা
 - **প্রোফাইল:** স্বাস্থ্যসেবা, আইন ও ব্যাংকিংয়ের মতো নিয়ন্ত্রিত খাতে নিয়মপালন এবং তথ্য-নিরাপত্তা কর্মকর্তা।
 - **সমস্যা:** প্রতিষ্ঠানের নীতি বা চুক্তির শর্তে নিজস্ব রেকর্ডিং হোস্টেড ট্রান্সক্রিপশন-সেবা প্রদানকারীর কাছে পাঠানো নিষিদ্ধ হতে পারে।
 - **সমাধান:** ডিফল্টে স্থানীয় STT; `compute.prefer=mac` বেছে নিলে সম্পূর্ণ ইনপুট মিডিয়া ফাইলের কপি নির্ধারিত SSH হোস্টে পাঠানো হয়। নির্বাচিত মোড প্রতিষ্ঠানের ডেটা-ব্যবস্থাপনা নীতির সঙ্গে সামঞ্জস্যপূর্ণ হওয়া উচিত। সাধারণ ব্যবহারকারী হিসেবে `RunAsInvoker` চালনা (`INV-RUNAS-02`), লেভেল 1 SBOM এবং লক্ষ্যমাত্রার 48-ঘণ্টার দুর্বলতা-প্রতিক্রিয়া SLA-ও নথিভুক্ত।
-- **উচ্চ-অভিপ্রায়ের অনুসন্ধান:** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. বহু-এজেন্ট সমসাময়িক কাজ (`INV-SYNC-08`)** | :white_check_mark: লক শৃঙ্খলা ও পরিচ্ছন্ন Git |
 | **9. এজেন্ট ও LLM পাঠযোগ্যতা (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, ফ্রেম-থাম্বনেইল শিট, `llms.txt` |
 | **10. সমন্বিত নিরাপত্তা SLA (`INV-SLA-10`)** | :white_check_mark: 48h সাড়া / 5d ট্রায়াজ |
-
-বিস্তারিত বিপণন বিশ্লেষণ, অনুসন্ধান-কীওয়ার্ড এবং খুঁজে পাওয়ার লগ: [`MARKETING-LOG.txt`](MARKETING-LOG.txt)।
 
 ---
 
@@ -374,19 +367,6 @@ Hyperframes ও Node-এর অধীনস্থ প্রক্রিয়া
 
 LLM crawler, কোড সহকারী এবং স্বয়ংক্রিয় সূচিকরণ এজেন্টরা [`llms.txt`](llms.txt)-এর মাধ্যমে সরাসরি রিপোজিটরির প্রেক্ষাপট পড়তে পারে।
 
-অনুসন্ধানের মূল বাক্যাংশ:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -424,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)

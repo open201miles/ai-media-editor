@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM उपयोग के लिए तैयार"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="स्तर 1 SBOM टेक्स्ट"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="श्रेय: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="अंतिम जाँच"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="लाइसेंस: MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [मुख्य क्षमताएँ](#key-capabilities) | ऑर्केस्ट्रेटर की मुख्य क्षमताएँ, स्थानीय STT रूटिंग और एजेंट टूलिंग स्टैक |
 | 02 | [दृश्य आर्किटेक्चर फ़्लोचार्ट](#architecture-flowchart) | कच्चे मीडिया के इनपुट से नियतात्मक निर्यात तक 5-स्तरीय सिस्टम संरचना का आरेख |
 | 03 | [आरंभ से अंत तक निष्पादन जीवनचक्र क्रम](#end-to-end-execution-lifecycle-sequence) | प्रीफ़्लाइट, STT, फ्रेम थंबनेल शीट और कट निष्पादन का क्रम-आरेख |
-| 04 | [लक्षित व्यक्तित्व और खोजयोग्यता](#marketing--target-personas) | 4 मुख्य उपयोगकर्ता प्रोफ़ाइल (`[PERSONA-01]`–`[PERSONA-04]`) और उच्च-इरादा SEO खोजें |
+| 04 | [लक्षित व्यक्तित्व और खोजयोग्यता](#marketing--target-personas) | 4 मुख्य उपयोगकर्ता प्रोफ़ाइल (`[PERSONA-01]`–`[PERSONA-04]`) |
 | 05 | [विशेषताएँ एक नज़र में](#comparative-matrix-vs-alternatives) | 10 आयाम |
 | 06 | [8 उत्पादन उपयोग-मामले](#the-8-usecases) | ऑडियो, वीडियो, व्याख्यात्मक वीडियो और विज्ञापन कार्यप्रवाहों का व्यापक मैट्रिक्स |
 | 07 | [शुरुआत और सेटअप](#getting-started--setup) | पूर्वापेक्षाएँ, `<TOOLS_ROOT>` कॉन्फ़िगरेशन और वातावरण आरंभ करना |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **प्रोफ़ाइल:** स्वायत्त मीडिया उत्पादन के लिए बहु-एजेंट कार्यप्रवाह (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) डिज़ाइन करने वाले सॉफ़्टवेयर इंजीनियर।
 - **समस्या:** मालिकाना क्लाउड STT सेवाएँ API दर सीमाएँ लगाती हैं, नाज़ुक ब्राउज़र स्वचालन की आवश्यकता पैदा करती हैं और गोपनीय अप्रकाशित मीडिया को बाहरी विक्रेताओं तक पहुँचाती हैं।
 - **समाधान:** केवल CLI से ऑर्केस्ट्रेशन, नियतात्मक Scribe JSON स्कीमा निर्माण, विराम-आधारित कट उम्मीदवार और समय-मुद्रित फ्रेम थंबनेल शीट, जिन्हें मल्टीमोडल LLM सीधे ग्रहण कर सकते हैं।
-- **उच्च-इरादा खोज:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] स्थानीय-प्रथम पॉडकास्टर और सामग्री निर्माता
 - **प्रोफ़ाइल:** स्वतंत्र पॉडकास्टर, साक्षात्कारकर्ता और निर्माता जो साप्ताहिक ऑडियो/वीडियो रिलीज़ संभालते हैं।
 - **समस्या:** क्लाउड संपादन SaaS (Descript, Riverside) के अत्यधिक मासिक सदस्यता शुल्क और कई गीगाबाइट की रिकॉर्डिंग अपलोड करने में लगने वाला समय।
 - **समाधान:** स्थानीय-मोड faster-whisper ट्रांसक्रिप्शन, वक्ता के अनुसार अलग ऑडियो ट्रैक, विरामों की स्वचालित कटौती और प्रक्रियात्मक एनिमेटेड कवर वीडियो निर्माण। कोड यह बाध्य नहीं करता कि मॉडल लोडिंग ऑफ़लाइन ही रहे।
-- **उच्च-इरादा खोज:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] AI वीडियो और मोशन ग्राफ़िक्स इंजीनियर
 - **प्रोफ़ाइल:** ब्रांडेड दृश्य वीडियो संपत्तियों को स्वचालित करने वाले फ़्रंट-एंड डेवलपर और मोशन डिज़ाइनर।
 - **समस्या:** पारंपरिक NLE (Premiere, After Effects) में साफ़ प्रोग्रामेटिक इंटरफ़ेस नहीं होते और वे CSS/HTML डिज़ाइन टोकन से सीधे एनीमेशन रेंडर नहीं कर सकते।
 - **समाधान:** Hyperframes का सीधा एकीकरण HTML/CSS/JavaScript घटकों को 60fps MP4 मोशन ग्राफ़िक्स में बदलता है और Windows कंसोल फ़्लैशिंग को दबाता है।
-- **उच्च-इरादा खोज:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] उद्यम मीडिया सुरक्षा और अनुपालन अधिकारी
 - **प्रोफ़ाइल:** विनियमित उद्योगों (स्वास्थ्य सेवा, क़ानून, बैंकिंग) में अनुपालन और सूचना-सुरक्षा अधिकारी।
 - **समस्या:** संगठन की नीतियाँ या संविदात्मक आवश्यकताएँ मालिकाना रिकॉर्डिंग को होस्टेड ट्रांसक्रिप्शन प्रदाताओं को भेजने पर रोक लगा सकती हैं।
 - **समाधान:** स्थानीय STT डिफ़ॉल्ट है; `compute.prefer=mac` चुनने पर इनपुट मीडिया फ़ाइल की पूरी प्रति कॉन्फ़िगर किए गए SSH होस्ट को भेजी जाती है। चुना गया मोड संगठन की डेटा-हैंडलिंग आवश्यकताओं से मेल खाना चाहिए। बिना विशेषाधिकार वाला `RunAsInvoker` निष्पादन (`INV-RUNAS-02`), स्तर 1 SBOM और 48 घंटे की लक्षित भेद्यता-प्रतिक्रिया SLA भी दस्तावेजीकृत हैं।
-- **उच्च-इरादा खोज:** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. बहु-एजेंट समवर्ती उपयोग (`INV-SYNC-08`)** | :white_check_mark: लॉक अनुशासन और साफ़ Git |
 | **9. एजेंट और LLM पठनीयता (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, फ्रेम थंबनेल शीट, `llms.txt` |
 | **10. समन्वित सुरक्षा SLA (`INV-SLA-10`)** | :white_check_mark: 48 घंटे में उत्तर / 5 दिनों में ट्रायेज |
-
-विस्तृत विपणन विश्लेषण, खोज कीवर्ड और खोजयोग्यता लॉग: [`MARKETING-LOG.txt`](MARKETING-LOG.txt)।
 
 ---
 
@@ -374,19 +367,6 @@ Hyperframes और Node की अधीनस्थ प्रक्रिया
 
 LLM क्रॉलर, कोड सहायक और स्वचालित इंडेक्सिंग एजेंट रिपॉज़िटरी का संदर्भ सीधे [`llms.txt`](llms.txt) से पढ़ सकते हैं।
 
-मुख्य खोज वाक्यांश:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -424,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)

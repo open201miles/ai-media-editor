@@ -66,7 +66,6 @@ def test_documentation_links_and_no_file_uris():
         "CLAUDE.md",
         "RELEASE_GATE.md",
         "THIRD_PARTY_LICENSES.md",
-        "MARKETING-LOG.txt",
     ]
     for filename in doc_files:
         doc_path = ROOT / filename
@@ -101,15 +100,6 @@ def test_readme_badges_and_parity():
     for filename in ("README.md", "README_de.md"):
         content = (ROOT / filename).read_text(encoding="utf-8")
         assert "version-0.3.0" in content
-        assert any(
-            lc in content
-            for lc in (
-                "last--checked-2026--09--30",
-                "last--checked-2026--09--28",
-                "last--checked-2026--09--21",
-                "last--checked-2026--09--20",
-            )
-        )
         assert "license-MIT" in content or "lizenz-MIT" in content or "MIT" in content
         assert "python-3.10" in content
         assert "open--bricks" in content
@@ -137,7 +127,6 @@ def test_pyproject_tooling_integrity():
         assert "Changelog" in urls
         assert "Security" in urls
         assert "Third-Party Licenses" in urls
-        assert "Marketing Log" in urls
         assert "LLM Ready" in urls
         assert "Notice" in urls or "NOTICE" in urls
         assert urls.get("Parent Organization") == "https://github.com/ellmos-ai"
@@ -341,23 +330,6 @@ def test_third_party_licenses_inventory():
         assert dep in content, f"Dependency {dep} missing from THIRD_PARTY_LICENSES.md"
 
 
-def test_marketing_log_present():
-    """Verify that MARKETING-LOG.txt exists and contains audit metadata, personas, matrix, and invariants."""
-    ml_file = ROOT / "MARKETING-LOG.txt"
-    assert ml_file.is_file(), "MARKETING-LOG.txt must exist"
-    content = ml_file.read_text(encoding="utf-8")
-    assert "ai-media-editor" in content
-    assert "Pfad B" in content
-    assert "4-WAY COMPETITIVE MATRIX" in content
-    assert "Autonomous AI Coding Agent" in content
-    assert "Local-First Podcasters" in content
-    assert "AI Video & Motion Graphics" in content
-    assert "Enterprise Media Security" in content
-    assert "INV-LOCAL-01" in content
-    assert "INV-SLA-10" in content
-    assert "Audit 2026-09-11" in content
-
-
 def test_changelog_release_entry():
     """Verify that CHANGELOG.md contains the 0.2.1 Pfad B release entry."""
     cl_file = ROOT / "CHANGELOG.md"
@@ -382,7 +354,6 @@ def test_pep621_extended_urls():
             "Changelog",
             "Security",
             "Third-Party Licenses",
-            "Marketing Log",
             "LLM Ready",
             "Parent Organization",
             "Umbrella Ecosystem",
@@ -391,7 +362,7 @@ def test_pep621_extended_urls():
             assert key in urls, f"Required project.urls key {key} missing from pyproject.toml"
     else:
         raw = pyproject["raw"]
-        for key in ("Third-Party Licenses", "Marketing Log", "LLM Ready", "Parent Organization", "Umbrella Ecosystem"):
+        for key in ("Third-Party Licenses", "LLM Ready", "Parent Organization", "Umbrella Ecosystem"):
             assert key in raw, f"Required URL {key} missing in raw pyproject.toml"
 
 

@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="Готово для LLM"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="Текстовая SBOM уровня 1"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="Указание авторства: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Последняя проверка"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Лицензия: MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [Основные возможности](#key-capabilities) | Основные функции оркестратора, маршрутизация локального STT и стек инструментов для агентов |
 | 02 | [Блок-схема визуальной архитектуры](#architecture-flowchart) | Пятиуровневая топология системы: от приёма исходных медиа до детерминированного экспорта |
 | 03 | [Последовательность жизненного цикла сквозного выполнения](#end-to-end-execution-lifecycle-sequence) | Диаграмма последовательности: предварительная проверка, STT, листы миниатюр кадров и выполнение монтажа |
-| 04 | [Целевые аудитории и обнаруживаемость](#marketing--target-personas) | 4 основных профиля пользователей (`[PERSONA-01]`–`[PERSONA-04]`) и SEO-запросы с высоким намерением |
+| 04 | [Целевые аудитории и обнаруживаемость](#marketing--target-personas) | 4 основных профиля пользователей (`[PERSONA-01]`–`[PERSONA-04]`) |
 | 05 | [Свойства в обзоре](#comparative-matrix-vs-alternatives) | 10 параметров |
 | 06 | [8 производственных сценариев](#the-8-usecases) | Полная матрица рабочих процессов с аудио, видео, объясняющими роликами и рекламой |
 | 07 | [Начало работы и настройка](#getting-started--setup) | Предварительные требования, настройка `<TOOLS_ROOT>` и инициализация окружения |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **Профиль:** Инженеры-программисты, проектирующие многоагентные рабочие процессы (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) для автономного производства медиа.
 - **Проблема:** Проприетарные облачные сервисы STT ограничивают частоту запросов API, требуют хрупкой автоматизации браузера и приводят к передаче конфиденциальных неопубликованных медиа внешним поставщикам.
 - **Решение:** Оркестрация только через CLI, детерминированное создание схемы Scribe JSON, кандидаты на монтаж по паузам и листы миниатюр кадров с временными метками, которые мультимодальные LLM могут загружать напрямую.
-- **Поисковый запрос с высоким намерением:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] Подкастеры и авторы контента с локальной обработкой
 - **Профиль:** Независимые подкастеры, интервьюеры и авторы, регулярно выпускающие аудио- и видеоматериалы.
 - **Проблема:** Непомерная ежемесячная стоимость облачных SaaS для монтажа (Descript, Riverside) и медленная загрузка записей размером в несколько гигабайт.
 - **Решение:** Локальная расшифровка через faster-whisper, отдельные аудиодорожки для каждого говорящего, автоматическая обрезка пауз и процедурная генерация анимированной обложки видео. Код не требует, чтобы загрузка моделей выполнялась только офлайн.
-- **Поисковый запрос с высоким намерением:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] Инженеры AI-видео и моушн-графики
 - **Профиль:** Фронтенд-разработчики и моушн-дизайнеры, автоматизирующие фирменные визуальные видеоактивы.
 - **Проблема:** В традиционных NLE (Premiere, After Effects) нет удобных программных интерфейсов, и они не умеют рендерить анимацию напрямую из CSS/HTML-токенов дизайна.
 - **Решение:** Прямая интеграция Hyperframes преобразует компоненты HTML/CSS/JavaScript в моушн-графику MP4 с частотой 60 кадров/с и подавляет мигание окон консоли в Windows.
-- **Поисковый запрос с высоким намерением:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] Специалисты по безопасности и соответствию требованиям для корпоративных медиа
 - **Профиль:** Специалисты по соответствию требованиям и информационной безопасности в регулируемых отраслях (здравоохранение, право, банковское дело).
 - **Проблема:** Политики организации или договорные требования могут запрещать отправку собственных записей поставщикам размещённых сервисов расшифровки.
 - **Решение:** По умолчанию используется локальный STT; при выборе `compute.prefer=mac` полная копия входного медиафайла отправляется на настроенный SSH-хост. Выбранный режим должен соответствовать требованиям организации к обработке данных. Также документированы запуск без привилегий через `RunAsInvoker` (`INV-RUNAS-02`), SBOM уровня 1 и целевой SLA ответа на сообщения об уязвимостях в течение 48 часов.
-- **Поисковый запрос с высоким намерением:** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. Параллельная работа нескольких агентов (`INV-SYNC-08`)** | :white_check_mark: Дисциплина блокировок и чистое состояние Git |
 | **9. Читаемость для агентов и LLM (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, листы миниатюр кадров, `llms.txt` |
 | **10. Согласованный SLA безопасности (`INV-SLA-10`)** | :white_check_mark: Ответ за 48 ч / триаж за 5 дней |
-
-Подробный маркетинговый анализ, поисковые ключевые слова и журнал обнаруживаемости: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
 ---
 
@@ -374,19 +367,6 @@ python editor.py modes
 
 Краулеры LLM, помощники по коду и агенты автоматической индексации могут напрямую анализировать контекст репозитория через [`llms.txt`](llms.txt).
 
-Ключевые поисковые фразы:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -424,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)

@@ -51,7 +51,6 @@ and reproducible audio/video artifacts.
 - `NOTICE` — canonical open-source attribution and copyright notice for Lukas Geiger, ellmos-ai, and open-bricks.
 - `THIRD_PARTY_LICENSES.md` — Level 1 SBOM, inventory of third-party open-source components, and RunAsInvoker non-elevation certification.
 - `THIRD_PARTY_LICENSES.txt` — Plain-text Level 1 SBOM companion listing recorded third-party license texts.
-- `MARKETING-LOG.txt` — discoverability, 4 target personas, 10-dimension comparative matrix, and architecture audit log.
 - `tests/test_core.py` — dependency-free regression contract for cache, remote, frames, and diarization.
 - `tests/test_metadata.py` — automated contract tests for manifests, CI parity, security SLAs, 18-point navigation, and discoverability.
 - `SECURITY.md` — bilingual vulnerability reporting and sensitive-media security scope (48h initial response SLA).
@@ -69,21 +68,6 @@ and reproducible audio/video artifacts.
 - `INV-SYNC-08`: Cloud-Sync & Multi-Agent Lock Concurrency Discipline
 - `INV-DOCS-09`: Transparent Multimodal Accessibility & Bilingual Documentation
 - `INV-SLA-10`: 48h Security Response & 5-Day Triage SLA
-
-## Search Phrases
-
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-local first podcast editing AI agent workflow
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
 
 ## Statutory Notice & Liability Limitation
 

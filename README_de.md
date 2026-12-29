@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM Bereit"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="Level 1 SBOM Text"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/urheber-NOTICE-blue" alt="Urheber: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Zuletzt geprüft"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lizenz-MIT-blue" alt="Lizenz: MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [Hauptfunktionen](#hauptfunktionen) | Orchestrator-Funktionen, lokales STT-Routing und Agenten-Toolstack |
 | 02 | [Systemarchitektur-Ablaufdiagramm](#systemarchitektur-ablaufdiagramm) | 5-Ebenen-Systemtopologie von der Medienaufnahme bis zum deterministischen Export |
 | 03 | [End-to-End Ausführungs-Sequenz](#end-to-end-ausführungs-sequenz) | Sequenzdiagramm zu Preflight, STT, Frame-Kontaktbögen und Schnittausführung |
-| 04 | [Zielgruppen & Auffindbarkeit](#marketing--zielgruppen) | 4 Kern-Zielgruppenprofile (`[PERSONA-01]`–`[PERSONA-04]`) und High-Intent-Suchbegriffe |
+| 04 | [Zielgruppen & Auffindbarkeit](#marketing--zielgruppen) | 4 Kern-Zielgruppenprofile (`[PERSONA-01]`–`[PERSONA-04]`) |
 | 05 | [Eigenschaften im Überblick](#vergleichsmatrix-gegenueber-alternativen) | 10 Dimensionen |
 | 06 | [Die 8 Anwendungsfälle](#die-8-anwendungsfälle) | Detaillierte Übersicht der Audio-, Video-, Explainer- und Werbeclip-Workflows |
 | 07 | [Erste Schritte & Einrichtung](#erste-schritte--einrichtung) | Voraussetzungen, `<TOOLS_ROOT>`-Konfiguration und Initialisierung |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **Profil:** Software-Entwickler, die Multi-Agenten-Pipelines (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) für autonome Medienproduktion steuern.
 - **Problem:** Proprietäre Cloud-STT-Dienste setzen API-Ratenlimits, erzwingen fehleranfällige Browser-Automationen und leiten vertrauliche, unveröffentlichte Medien an externe Server weiter.
 - **Lösung:** Reine CLI-Orchestrierung mit deterministischer Scribe-JSON-Schemagenerierung, Pausenschnitt-Kandidaten und visuellen Kontaktbögen direkt für Multimodal-LLMs.
-- **High-Intent-Suchbegriff:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] Local-First Podcaster & Content-Produzenten
 - **Profil:** Unabhängige Podcaster, Interviewer und Video-Creators mit regelmäßigen Veröffentlichungen.
 - **Problem:** Hohe monatliche Abo-Kosten für Cloud-SaaS-Editoren (Descript, Riverside) und lange Uploadzeiten bei mehrstündigen Rohaufnahmen.
 - **Lösung:** faster-whisper-Transkription im lokalen Modus, sprechergetrennte Audio-Spuren, automatische Pausenbereinigung und prozedurale Vinyl-/Wellenform-Covervideos. Der Code erzwingt keinen Offline-Modus beim Laden der Modelle.
-- **High-Intent-Suchbegriff:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] KI-Video- & Motion-Graphics-Entwickler
 - **Profil:** Frontend-Entwickler und Motion-Designer, die visuelle Video-Assets programmatisch generieren möchten.
 - **Problem:** Klassische NLEs (Premiere, After Effects) bieten keine sauberen Code-Schnittstellen und können Animationen nicht direkt aus CSS-/HTML-Design-Tokens erzeugen.
 - **Lösung:** Direkte Hyperframes-Integration: Wandelt HTML/CSS/JavaScript-Komponenten in 60fps-MP4-Motion-Graphics um — mit unterdrückten Windows-Konsolenfenstern.
-- **High-Intent-Suchbegriff:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] Sicherheits-, Datenschutz- & Compliance-Verantwortliche
 - **Profil:** Datenschutz- und Compliance-Beauftragte in regulierten Branchen (Medizin, Recht, Finanzen).
 - **Problem:** Organisationsrichtlinien oder vertragliche Vorgaben können die Übermittlung vertraulicher Aufnahmen an gehostete Transkriptionsdienste ausschließen.
 - **Lösung:** Lokales STT ist der Standard; bei Auswahl von `compute.prefer=mac` wird die vollständige Kopie der Eingabemedien-Datei an den konfigurierten SSH-Host gesendet. Der gewählte Modus sollte den Datenverarbeitungsanforderungen der Organisation entsprechen. Außerdem dokumentiert sind die unprivilegierte `RunAsInvoker`-Ausführung (`INV-RUNAS-02`), eine Level-1-SBOM und ein 48h-Sicherheits-SLA.
-- **High-Intent-Suchbegriff:** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. Multi-Agenten-Synchronisation (`INV-SYNC-08`)** | :white_check_mark: Lock-Disziplin & sauberes Git |
 | **9. KI-Agenten-Lesbarkeit (`INV-DOCS-09`)** | :white_check_mark: Scribe-JSON, Kontaktbögen, `llms.txt` |
 | **10. Sicherheits-Reaktions-SLA (`INV-SLA-10`)** | :white_check_mark: 48h Reaktion / 5d Triage |
-
-Detaillierte Marketing-Analyse, Suchbegriffe und Audit-Protokoll: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
 ---
 
@@ -375,19 +368,6 @@ Hyperframes und Node-Subprozesse laufen über `ai_media_editor/tools/hf.cmd` und
 
 LLM-Crawler, Code-Assistenten und automatisierte Indizierungs-Agenten können den Kontext des Repositories direkt über [`llms.txt`](llms.txt) einlesen.
 
-Wichtige Suchbegriffe:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -425,7 +405,6 @@ ai-media-editor/                  (Code/Doku/Projekte)
 │   └── test_metadata.py          ← Automatisierte Vertragstests für Manifeste & Auffindbarkeit
 ├── SECURITY.md                   ← Sicherheitsrichtlinie und Meldewege
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM und Drittanbieter-Lizenzinventar
-├── MARKETING-LOG.txt             ← Auffindbarkeit, Personas, Vergleichsmatrix & Architektur-Audit
 └── projects/<name>/edit/         ← Pro Projekt: Transkripte, gepackte Takes (gitignored)
 
 <TOOLS_ROOT>/                     (KEIN Cloud-Ordner — venv/Tools)

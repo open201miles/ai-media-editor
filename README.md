@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM Ready"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="Level 1 SBOM Text"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="Attribution: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Last Checked"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [Key Capabilities](#key-capabilities) | Core orchestrator capabilities, local STT routing, and agent tooling stack |
 | 02 | [Visual Architecture Flowchart](#architecture-flowchart) | 5-tier system topology diagram from raw media intake to deterministic export |
 | 03 | [End-to-End Execution Lifecycle Sequence](#end-to-end-execution-lifecycle-sequence) | Sequence diagram detailing preflight, STT, frame contact sheets, and cut execution |
-| 04 | [Target Personas & Discoverability](#marketing--target-personas) | 4 core user profiles (`[PERSONA-01]`–`[PERSONA-04]`) and high-intent SEO queries |
+| 04 | [Target Personas & Discoverability](#marketing--target-personas) | 4 core user profiles (`[PERSONA-01]`–`[PERSONA-04]`) |
 | 05 | [At a glance](#comparative-matrix-vs-alternatives) | 10 dimensions |
 | 06 | [The 8 Production Usecases](#the-8-usecases) | Comprehensive matrix of audio, video, explainer, and advertising workflows |
 | 07 | [Getting Started & Setup](#getting-started--setup) | Prerequisites, `<TOOLS_ROOT>` configuration, and environment initialization |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **Profile:** Software engineers designing multi-agent workflows (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) for autonomous media production.
 - **Pain Point:** Proprietary cloud STT services impose API rate limits, require brittle browser automation, and leak confidential unreleased media to external vendors.
 - **Solution:** Pure CLI orchestration with deterministic Scribe JSON schema generation, pause cut candidates, and timestamped contact sheets directly ingestible by multimodal LLMs.
-- **High-Intent Query:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] Local-First Podcasters & Content Creators
 - **Profile:** Independent podcasters, interviewers, and creators managing weekly audio/video releases.
 - **Pain Point:** Exorbitant monthly subscription costs for cloud editing SaaS (Descript, Riverside) and slow upload times for multi-gigabyte recordings.
 - **Solution:** Local-mode faster-whisper transcription, speaker-separated audio tracks, automated pause trimming, and procedural animated cover video generation. The code does not force model loading to remain offline.
-- **High-Intent Query:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] AI Video & Motion Graphics Engineers
 - **Profile:** Front-end developers and motion designers automating branded visual video assets.
 - **Pain Point:** Traditional NLEs (Premiere, After Effects) lack clean programmatic interfaces and cannot render animations directly from CSS/HTML design tokens.
 - **Solution:** Direct Hyperframes integration converting HTML/CSS/JavaScript components into 60fps MP4 motion graphics with suppressed Windows console flashing.
-- **High-Intent Query:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] Enterprise Media Security & Compliance Officers
 - **Profile:** Compliance and information security officers in regulated industries (healthcare, legal, banking).
 - **Pain Point:** Organizational policies or contractual requirements may prohibit sending proprietary recordings to hosted transcription providers.
 - **Solution:** Local STT is the default; when `compute.prefer=mac` is selected, the full input media file copy is sent to the configured SSH host. The selected mode should match the organization’s data-handling requirements. Unprivileged `RunAsInvoker` execution (`INV-RUNAS-02`), Level 1 SBOM, and a 48-hour vulnerability response SLA are also documented.
-- **High-Intent Query:** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. Multi-Agent Concurrency (`INV-SYNC-08`)** | :white_check_mark: Lock Discipline & Clean Git |
 | **9. Agent & LLM Readability (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, Contact Sheets, `llms.txt` |
 | **10. Coordinated Security SLA (`INV-SLA-10`)** | :white_check_mark: 48h Response / 5d Triage |
-
-Detailed marketing analysis, search keywords, and discovery log: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
 ---
 
@@ -374,19 +367,6 @@ Hyperframes and Node subprocesses run through `ai_media_editor/tools/hf.cmd` and
 
 LLM crawlers, code assistants, and automated indexing agents can parse repository context directly via [`llms.txt`](llms.txt).
 
-Key Search Phrases:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -424,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)

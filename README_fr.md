@@ -12,7 +12,6 @@
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="Prêt pour les LLM"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="SBOM de niveau 1 au format texte"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="Attribution : NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Dernière vérification"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licence : MIT"></a>
 </p>
 
@@ -30,7 +29,7 @@
 | 01 | [Fonctionnalités clés](#key-capabilities) | Fonctions principales de l’orchestrateur, routage STT local et pile d’outils pour agents |
 | 02 | [Schéma du flux d’architecture](#architecture-flowchart) | Topologie système à 5 niveaux, de la réception des médias bruts à l’export déterministe |
 | 03 | [Séquence du cycle d’exécution de bout en bout](#end-to-end-execution-lifecycle-sequence) | Diagramme de séquence du précontrôle, du STT, des planches-contact et de l’exécution des coupes |
-| 04 | [Profils cibles et découvrabilité](#marketing--target-personas) | 4 profils d’utilisateurs principaux (`[PERSONA-01]`–`[PERSONA-04]`) et requêtes SEO à forte intention |
+| 04 | [Profils cibles et découvrabilité](#marketing--target-personas) | 4 profils d’utilisateurs principaux (`[PERSONA-01]`–`[PERSONA-04]`) |
 | 05 | [Caractéristiques en bref](#comparative-matrix-vs-alternatives) | 10 dimensions |
 | 06 | [Les 8 cas d’usage en production](#the-8-usecases) | Matrice complète des flux de travail audio, vidéo, explicatifs et publicitaires |
 | 07 | [Premiers pas et configuration](#getting-started--setup) | Prérequis, configuration de `<TOOLS_ROOT>` et initialisation de l’environnement |
@@ -148,25 +147,21 @@ sequenceDiagram
 - **Profil :** Ingénieurs logiciel qui conçoivent des flux de travail multi-agents (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) pour la production média autonome.
 - **Point de friction :** Les services STT propriétaires dans le cloud imposent des limites de débit API, nécessitent une automatisation fragile du navigateur et exposent des médias confidentiels non encore publiés à des fournisseurs externes.
 - **Solution :** Orchestration CLI pure, avec génération déterministe du schéma JSON Scribe, candidats de coupe aux pauses et planches-contact horodatées directement exploitables par des LLM multimodaux.
-- **Requête à forte intention :** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] Podcasteurs et créateurs privilégiant le local
 - **Profil :** Podcasteurs indépendants, intervieweurs et créateurs qui gèrent des publications audio/vidéo hebdomadaires.
 - **Point de friction :** Coûts mensuels exorbitants des SaaS de montage cloud (Descript, Riverside) et téléversements lents pour les enregistrements de plusieurs gigaoctets.
 - **Solution :** Transcription locale avec faster-whisper, pistes audio séparées par intervenant, suppression automatique des pauses et génération procédurale d’une vidéo de couverture animée. Le code n’impose pas que le chargement des modèles reste hors ligne.
-- **Requête à forte intention :** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] Ingénieurs vidéo IA et motion design
 - **Profil :** Développeurs front-end et designers motion qui automatisent des éléments vidéo visuels à l’image de leur marque.
 - **Point de friction :** Les logiciels de montage traditionnels (Premiere, After Effects) manquent d’interfaces programmatiques propres et ne peuvent pas rendre des animations directement à partir de jetons de conception CSS/HTML.
 - **Solution :** Intégration directe d’Hyperframes qui convertit des composants HTML/CSS/JavaScript en animations MP4 à 60 images/s, tout en supprimant le clignotement des fenêtres console sous Windows.
-- **Requête à forte intention :** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] Responsables sécurité et conformité des médias en entreprise
 - **Profil :** Responsables de la conformité et de la sécurité de l’information dans des secteurs réglementés (santé, droit, banque).
 - **Point de friction :** Les politiques organisationnelles ou les exigences contractuelles peuvent interdire l’envoi d’enregistrements propriétaires à des fournisseurs de transcription hébergés.
 - **Solution :** Le STT local est le mode par défaut ; lorsque `compute.prefer=mac` est sélectionné, la copie complète du fichier média d’entrée est envoyée à l’hôte SSH configuré. Le mode sélectionné doit correspondre aux exigences de traitement des données de l’organisation. L’exécution sans privilèges via `RunAsInvoker` (`INV-RUNAS-02`), la SBOM de niveau 1 et un objectif de SLA de réponse aux vulnérabilités sous 48 heures sont également documentés.
-- **Requête à forte intention :** `"zero egress video transcription and cutting"`
 
 ---
 
@@ -185,8 +180,6 @@ sequenceDiagram
 | **8. Concurrence multi-agents (`INV-SYNC-08`)** | :white_check_mark: Discipline de verrouillage et Git propre |
 | **9. Lisibilité pour les agents et LLM (`INV-DOCS-09`)** | :white_check_mark: JSON Scribe, planches-contact, `llms.txt` |
 | **10. SLA de sécurité coordonné (`INV-SLA-10`)** | :white_check_mark: Réponse sous 48 h / triage sous 5 j |
-
-Analyse marketing détaillée, mots-clés de recherche et journal de découvrabilité : [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
 
 ---
 
@@ -374,19 +367,6 @@ Les sous-processus Hyperframes et Node passent par `ai_media_editor/tools/hf.cmd
 
 Les robots d’indexation LLM, assistants de code et agents d’indexation automatisée peuvent analyser directement le contexte du dépôt via [`llms.txt`](llms.txt).
 
-Expressions clés de recherche :
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -424,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)
