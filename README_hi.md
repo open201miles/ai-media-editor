@@ -2,20 +2,16 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="संस्करण 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI स्थिति: सफल"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="परीक्षण सफल"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="प्लेटफ़ॉर्म"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/privacy-Local--First--by--default-success" alt="गोपनीयता: डिफ़ॉल्ट रूप से स्थानीय; वैकल्पिक SSH STT"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/security-RunAsInvoker%20%7C%20Non--Elevation-success" alt="सुरक्षा: विशेषाधिकार उन्नयन नहीं"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20Response%20%7C%205d%20Triage-blue" alt="सुरक्षा SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="कोड शैली: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="इकोसिस्टम: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="अम्ब्रेला संगठन: open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM उपयोग के लिए तैयार"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="स्तर 1 SBOM टेक्स्ट"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue" alt="श्रेय: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="अंतिम जाँच"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="लाइसेंस: MIT"></a>
 </p>
 
@@ -33,8 +29,8 @@
 | 01 | [मुख्य क्षमताएँ](#key-capabilities) | ऑर्केस्ट्रेटर की मुख्य क्षमताएँ, स्थानीय STT रूटिंग और एजेंट टूलिंग स्टैक |
 | 02 | [दृश्य आर्किटेक्चर फ़्लोचार्ट](#architecture-flowchart) | कच्चे मीडिया के इनपुट से नियतात्मक निर्यात तक 5-स्तरीय सिस्टम संरचना का आरेख |
 | 03 | [आरंभ से अंत तक निष्पादन जीवनचक्र क्रम](#end-to-end-execution-lifecycle-sequence) | प्रीफ़्लाइट, STT, फ्रेम थंबनेल शीट और कट निष्पादन का क्रम-आरेख |
-| 04 | [लक्षित व्यक्तित्व और खोजयोग्यता](#marketing--target-personas) | 4 मुख्य उपयोगकर्ता प्रोफ़ाइल (`[PERSONA-01]`–`[PERSONA-04]`) और उच्च-इरादा SEO खोजें |
-| 05 | [विकल्पों के मुकाबले तुलना मैट्रिक्स](#comparative-matrix-vs-alternatives) | क्लाउड SaaS, भारी NLE, सीधे CLI और होस्टेड API के मुकाबले 10-आयामी सुविधा मैट्रिक्स |
+| 04 | [लक्षित व्यक्तित्व और खोजयोग्यता](#marketing--target-personas) | 4 मुख्य उपयोगकर्ता प्रोफ़ाइल (`[PERSONA-01]`–`[PERSONA-04]`) |
+| 05 | [विशेषताएँ एक नज़र में](#comparative-matrix-vs-alternatives) | 10 आयाम |
 | 06 | [8 उत्पादन उपयोग-मामले](#the-8-usecases) | ऑडियो, वीडियो, व्याख्यात्मक वीडियो और विज्ञापन कार्यप्रवाहों का व्यापक मैट्रिक्स |
 | 07 | [शुरुआत और सेटअप](#getting-started--setup) | पूर्वापेक्षाएँ, `<TOOLS_ROOT>` कॉन्फ़िगरेशन और वातावरण आरंभ करना |
 | 08 | [CLI संदर्भ और कमांड](#cli-reference--commands) | `doctor`, `modes`, `prepare` और `frames` के लिए चरण-दर-चरण CLI कमांड |
@@ -151,47 +147,39 @@ sequenceDiagram
 - **प्रोफ़ाइल:** स्वायत्त मीडिया उत्पादन के लिए बहु-एजेंट कार्यप्रवाह (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) डिज़ाइन करने वाले सॉफ़्टवेयर इंजीनियर।
 - **समस्या:** मालिकाना क्लाउड STT सेवाएँ API दर सीमाएँ लगाती हैं, नाज़ुक ब्राउज़र स्वचालन की आवश्यकता पैदा करती हैं और गोपनीय अप्रकाशित मीडिया को बाहरी विक्रेताओं तक पहुँचाती हैं।
 - **समाधान:** केवल CLI से ऑर्केस्ट्रेशन, नियतात्मक Scribe JSON स्कीमा निर्माण, विराम-आधारित कट उम्मीदवार और समय-मुद्रित फ्रेम थंबनेल शीट, जिन्हें मल्टीमोडल LLM सीधे ग्रहण कर सकते हैं।
-- **उच्च-इरादा खोज:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] स्थानीय-प्रथम पॉडकास्टर और सामग्री निर्माता
 - **प्रोफ़ाइल:** स्वतंत्र पॉडकास्टर, साक्षात्कारकर्ता और निर्माता जो साप्ताहिक ऑडियो/वीडियो रिलीज़ संभालते हैं।
 - **समस्या:** क्लाउड संपादन SaaS (Descript, Riverside) के अत्यधिक मासिक सदस्यता शुल्क और कई गीगाबाइट की रिकॉर्डिंग अपलोड करने में लगने वाला समय।
 - **समाधान:** स्थानीय-मोड faster-whisper ट्रांसक्रिप्शन, वक्ता के अनुसार अलग ऑडियो ट्रैक, विरामों की स्वचालित कटौती और प्रक्रियात्मक एनिमेटेड कवर वीडियो निर्माण। कोड यह बाध्य नहीं करता कि मॉडल लोडिंग ऑफ़लाइन ही रहे।
-- **उच्च-इरादा खोज:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] AI वीडियो और मोशन ग्राफ़िक्स इंजीनियर
 - **प्रोफ़ाइल:** ब्रांडेड दृश्य वीडियो संपत्तियों को स्वचालित करने वाले फ़्रंट-एंड डेवलपर और मोशन डिज़ाइनर।
 - **समस्या:** पारंपरिक NLE (Premiere, After Effects) में साफ़ प्रोग्रामेटिक इंटरफ़ेस नहीं होते और वे CSS/HTML डिज़ाइन टोकन से सीधे एनीमेशन रेंडर नहीं कर सकते।
 - **समाधान:** Hyperframes का सीधा एकीकरण HTML/CSS/JavaScript घटकों को 60fps MP4 मोशन ग्राफ़िक्स में बदलता है और Windows कंसोल फ़्लैशिंग को दबाता है।
-- **उच्च-इरादा खोज:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] उद्यम मीडिया सुरक्षा और अनुपालन अधिकारी
 - **प्रोफ़ाइल:** विनियमित उद्योगों (स्वास्थ्य सेवा, क़ानून, बैंकिंग) में अनुपालन और सूचना-सुरक्षा अधिकारी।
 - **समस्या:** संगठन की नीतियाँ या संविदात्मक आवश्यकताएँ मालिकाना रिकॉर्डिंग को होस्टेड ट्रांसक्रिप्शन प्रदाताओं को भेजने पर रोक लगा सकती हैं।
-- **समाधान:** स्थानीय STT डिफ़ॉल्ट है; `compute.prefer=mac` चुनने पर इनपुट मीडिया फ़ाइल की पूरी प्रति कॉन्फ़िगर किए गए SSH होस्ट को भेजी जाती है। चुना गया मोड संगठन की डेटा-हैंडलिंग आवश्यकताओं से मेल खाना चाहिए। बिना विशेषाधिकार वाला `RunAsInvoker` निष्पादन (`INV-RUNAS-02`), स्तर 1 SBOM और 48 घंटे की औपचारिक भेद्यता-प्रतिक्रिया SLA भी दस्तावेजीकृत हैं।
-- **उच्च-इरादा खोज:** `"zero egress video transcription and cutting"`
+- **समाधान:** स्थानीय STT डिफ़ॉल्ट है; `compute.prefer=mac` चुनने पर इनपुट मीडिया फ़ाइल की पूरी प्रति कॉन्फ़िगर किए गए SSH होस्ट को भेजी जाती है। चुना गया मोड संगठन की डेटा-हैंडलिंग आवश्यकताओं से मेल खाना चाहिए। बिना विशेषाधिकार वाला `RunAsInvoker` निष्पादन (`INV-RUNAS-02`), स्तर 1 SBOM और 48 घंटे की लक्षित भेद्यता-प्रतिक्रिया SLA भी दस्तावेजीकृत हैं।
 
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. विकल्पों के मुकाबले तुलना मैट्रिक्स
+## 5. विशेषताएँ एक नज़र में
 
-निम्न 10-आयामी मैट्रिक्स `ai-media-editor` की तुलना पुराने और प्रतिस्पर्धी तरीकों से करता है; इसमें चुने गए संचालन मोड के दायरे में दस्तावेजीकृत रनटाइम इनवेरिएंट शामिल हैं:
-
-| आयाम और इनवेरिएंट | ai-media-editor | क्लाउड SaaS (Descript / ElevenLabs) | व्यावसायिक NLE (Premiere / DaVinci) | सीधे CLI / Shell (FFmpeg) | होस्टेड API (Whisper API / Google STT) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. स्थानीय-प्रथम और मोड-विशिष्ट डेटा प्रवाह (`INV-LOCAL-01`)** | :white_check_mark: डिफ़ॉल्ट स्थानीय-प्रथम; वैकल्पिक SSH STT | :x: अनिवार्य क्लाउड अपलोड | :warning: स्थानीय (मालिकाना टेलीमेट्री) | :white_check_mark: 100% ऑफ़लाइन स्थानीय | :x: बाहरी क्लाउड प्रसंस्करण |
-| **2. बिना विशेषाधिकार वाला उपयोगकर्ता-मोड (`INV-RUNAS-02`)** | :white_check_mark: मानक `RunAsInvoker` | :warning: ब्राउज़र / सहायक ऐप | :warning: प्रशासनिक इंस्टॉलर / डेमन | :white_check_mark: उपयोगकर्ता-स्तर के विशेषाधिकार | :white_check_mark: API क्लाइंट स्तर |
-| **3. स्रोत की गैर-विनाशकारी सुरक्षा (`INV-PREV-03`)** | :white_check_mark: `prepare` मूल इनपुट को सुरक्षित रखता है | :warning: क्लाउड मीडिया प्रतिलिपि | :white_check_mark: गैर-विनाशकारी परियोजनाएँ | :warning: अनजाने में ओवरराइट होना आसान | :white_check_mark: इनपुट मीडिया सुरक्षित |
-| **4. नियतात्मक संश्लेषण (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON और निश्चित seed से संगीत रचना | :x: क्लाउड के परिणामों में स्टोकेस्टिक बदलाव | :warning: परियोजना की जटिल स्थिति | :warning: असंरचित आउटपुट | :x: अनियतात्मक विलंब |
-| **5. परियोजना-नाम सत्यापन (`INV-BOUNDARY-05`)** | :white_check_mark: केवल नाम की जाँच; फ़ाइल-सिस्टम सैंडबॉक्स नहीं | :warning: होस्टेड क्लाउड बकेट | :warning: मनमाना फ़ाइल सिस्टम | :x: पथ सत्यापन नहीं | :white_check_mark: क्लाउड टेनेंट सीमा |
-| **6. विंडो फ़्लैशिंग दमन (`INV-SUBPROC-06`)** | :white_check_mark: पहले से लोड `windowsHide` | :heavy_minus_sign: लागू नहीं (वेब UI) | :heavy_minus_sign: लागू नहीं (डेस्कटॉप GUI) | :x: व्यवधानकारी कंसोल विंडो | :heavy_minus_sign: लागू नहीं (HTTP अनुरोध) |
-| **7. क्रॉस-प्लेटफ़ॉर्म समर्थन (`INV-PARITY-07`)** | :white_check_mark: OS-विशिष्ट पथों के साथ Windows, Linux, macOS | :warning: ब्राउज़र पर निर्भर | :x: OS-विशिष्ट सुविधाएँ | :white_check_mark: POSIX / Windows | :white_check_mark: क्रॉस-प्लेटफ़ॉर्म HTTP |
-| **8. बहु-एजेंट समवर्ती उपयोग (`INV-SYNC-08`)** | :white_check_mark: लॉक अनुशासन और साफ़ Git | :x: एकल-उपयोगकर्ता SaaS सत्र | :x: एकल-एडिटर परियोजना लॉक | :warning: समवर्ती उपयोग के टकराव | :warning: दर-सीमा के अवरोध |
-| **9. एजेंट और LLM पठनीयता (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, फ्रेम थंबनेल शीट, `llms.txt` | :x: बंद बाइनरी / HTML DOM | :x: जटिल बाइनरी परियोजना फ़ाइलें | :warning: कच्चा टेक्स्ट stdout/stderr | :warning: केवल टेक्स्ट ट्रांसक्रिप्ट |
-| **10. समन्वित सुरक्षा SLA (`INV-SLA-10`)** | :white_check_mark: 48 घंटे में उत्तर / 5 दिनों में ट्रायेज | :warning: एंटरप्राइज़ सहायता कतार | :warning: तिमाही व्यावसायिक अपडेट | :heavy_minus_sign: अनुरक्षण-विहीन स्क्रिप्ट | :warning: सामान्य क्लाउड SLA |
-
-विस्तृत विपणन विश्लेषण, खोज कीवर्ड और खोजयोग्यता लॉग: [`MARKETING-LOG.txt`](MARKETING-LOG.txt)।
+| आयाम और इनवेरिएंट | ai-media-editor |
+|---|:---:|
+| **1. स्थानीय-प्रथम और मोड-विशिष्ट डेटा प्रवाह (`INV-LOCAL-01`)** | :white_check_mark: डिफ़ॉल्ट स्थानीय-प्रथम; वैकल्पिक SSH STT |
+| **2. बिना विशेषाधिकार वाला उपयोगकर्ता-मोड (`INV-RUNAS-02`)** | :white_check_mark: मानक `RunAsInvoker` |
+| **3. स्रोत की गैर-विनाशकारी सुरक्षा (`INV-PREV-03`)** | :white_check_mark: `prepare` मूल इनपुट को सुरक्षित रखता है |
+| **4. नियतात्मक संश्लेषण (`INV-DETERM-04`)** | :white_check_mark: Scribe JSON और निश्चित seed से संगीत रचना |
+| **5. परियोजना-नाम सत्यापन (`INV-BOUNDARY-05`)** | :white_check_mark: केवल नाम की जाँच; फ़ाइल-सिस्टम सैंडबॉक्स नहीं |
+| **6. विंडो फ़्लैशिंग दमन (`INV-SUBPROC-06`)** | :white_check_mark: पहले से लोड `windowsHide` |
+| **7. क्रॉस-प्लेटफ़ॉर्म समर्थन (`INV-PARITY-07`)** | :white_check_mark: OS-विशिष्ट पथों के साथ Windows, Linux, macOS |
+| **8. बहु-एजेंट समवर्ती उपयोग (`INV-SYNC-08`)** | :white_check_mark: लॉक अनुशासन और साफ़ Git |
+| **9. एजेंट और LLM पठनीयता (`INV-DOCS-09`)** | :white_check_mark: Scribe JSON, फ्रेम थंबनेल शीट, `llms.txt` |
+| **10. समन्वित सुरक्षा SLA (`INV-SLA-10`)** | :white_check_mark: 48 घंटे में उत्तर / 5 दिनों में ट्रायेज |
 
 ---
 
@@ -316,10 +304,10 @@ Halloween Window Projection उत्पादन पाइपलाइन (`T-2
 
 - **स्थानीय-प्रथम प्रसंस्करण**: स्थानीय STT डिफ़ॉल्ट है, लेकिन मॉडल लोडिंग को ऑफ़लाइन रहने के लिए बाध्य नहीं किया जाता। `compute.prefer=mac` होने पर इनपुट मीडिया फ़ाइल की पूरी प्रति कॉन्फ़िगर किए गए SSH होस्ट को भेजी जाती है; कॉन्फ़िगर किया गया HF टोकन भी भेजा जाता है।
 - **संवेदनशील मीडिया प्रबंधन**: `prepare` मूल रिकॉर्डिंग को उसके इनपुट पथ पर अपरिवर्तित छोड़ता है और उसकी प्रति `projects/<name>/` में रखता है। अस्थायी ऑडियो OS temp डायरेक्टरी का उपयोग कर सकता है। दूरस्थ मोड कॉन्फ़िगर की गई SSH `workdir` में कार्य-प्रति रखता है; `finally` ब्लॉक में सफ़ाई का प्रयास किया जाता है, लेकिन सफलता सत्यापित नहीं होती।
-- **भेद्यता प्रतिक्रिया प्रतिबद्धता:**
+- **भेद्यता प्रतिक्रिया लक्ष्य:**
   - **प्रारंभिक उत्तर SLA:** जमा की गई भेद्यता रिपोर्ट की पुष्टि 48 घंटे के भीतर।
   - **तकनीकी ट्रायेज SLA:** गंभीरता आकलन के साथ 5 कार्य-दिवस के भीतर।
-  - **रिपोर्टिंग माध्यम:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) या सीधे `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` और `lukas@open-bricks.org` पर ईमेल करें।
+  - **रिपोर्टिंग माध्यम:** [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) या सीधे `kontakt@lukas-geiger-ai.de` पर ईमेल करें।
   - पूरी जानकारी के लिए [`SECURITY.md`](SECURITY.md) देखें।
 
 ---
@@ -379,19 +367,6 @@ Hyperframes और Node की अधीनस्थ प्रक्रिया
 
 LLM क्रॉलर, कोड सहायक और स्वचालित इंडेक्सिंग एजेंट रिपॉज़िटरी का संदर्भ सीधे [`llms.txt`](llms.txt) से पढ़ सकते हैं।
 
-मुख्य खोज वाक्यांश:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -429,7 +404,6 @@ ai-media-editor/                  (code/docs/projects)
 │   └── test_metadata.py          ← automated contract tests for manifests & discoverability
 ├── SECURITY.md                   ← private vulnerability reporting and security scope
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM and third-party license inventory
-├── MARKETING-LOG.txt             ← discoverability, personas, matrix & architecture audit
 └── projects/<name>/edit/         ← per project: transcripts/, takes_packed.md, … (gitignored)
 
 <TOOLS_ROOT>/                     (NOT a cloud folder — venv/tools)

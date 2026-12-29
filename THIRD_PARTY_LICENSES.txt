@@ -38,7 +38,7 @@ INV-SUBPROC-06| Console Window Burst Suppression     | Node preload & hide-windo
 INV-PARITY-07 | Cross-Platform Operating Parity      | Windows, Linux, macOS full parity      | MIT / PSFL-2.0
 INV-SYNC-08   | Cloud-Sync & Multi-Agent Defense     | .gitignore multi-host & lock defense   | MIT
 INV-DOCS-09   | Transparent Bilingual Documentation  | 18-point dual-anchor parity & llms.txt | MIT
-INV-SLA-10    | Dual Security Response & Triage SLA  | 48h response, 5-day triage commitment  | SECURITY.md
+INV-SLA-10    | Dual Security Response & Triage SLA  | 48h response, 5-day triage goal  | SECURITY.md
 
 ================================================================================
 3. COPYLEFT BOUNDARIES & RUNASINVOKER CERTIFICATION

@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) | [Deutsch](#deutsch)
 
 ---
@@ -22,10 +26,7 @@ If you discover a potential security vulnerability in `ai-media-editor`, please 
 2. **Preferred Method**: Use GitHub Private Vulnerability Reporting via
    [Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) → *New draft security advisory*.
 3. **Alternative Method**: Contact the maintainers directly via email:
-   - `security@open-bricks.org` (Umbrella organization security contact)
-   - `security@ellmos.ai`
-   - `support@lukasgeiger.com`
-   - `lukas@open-bricks.org`
+   - `kontakt@lukas-geiger-ai.de` (maintainer contact)
 
 Include detailed reproduction steps, environment details (OS, Python version, tool versions), affected workflows, and an impact assessment.
 
@@ -40,7 +41,7 @@ Include detailed reproduction steps, environment details (OS, Python version, to
 - **Controlled Remote Compute**: If `compute.prefer=mac` is selected, the full input media file copy is sent by SCP to the configured SSH host. Any configured HF token is also sent in a temporary file. The isolated remote job directory is cleaned up in a `finally` block on a best-effort basis; success is not verified.
 - **Production Cloud Gate**: Optional `production/` cloud workflows require explicit rights, consent, confidentiality, and licensing clearance before any material is uploaded.
 
-### Response Time & SLA Commitments
+### Response Time & SLA Goals
 
 - **Initial Response**: Within 48 hours for acknowledgment of submitted vulnerability reports.
 - **Technical Triage**: Within 5 business days with vulnerability confirmation and severity rating.
@@ -66,10 +67,7 @@ Wenn Sie eine Sicherheitslücke in `ai-media-editor` entdecken, melden Sie diese
 2. **Bevorzugter Weg**: Nutzen Sie die private Sicherheitsberatung auf GitHub via
    [Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) → *New draft security advisory*.
 3. **Alternativer Weg**: Kontaktieren Sie uns direkt per E-Mail:
-   - `security@open-bricks.org` (Sicherheitskontakt der Dachorganisation)
-   - `security@ellmos.ai`
-   - `support@lukasgeiger.com`
-   - `lukas@open-bricks.org`
+   - `kontakt@lukas-geiger-ai.de` (Kontakt des Maintainers)
 
 Bitte geben Sie eine genaue Problembeschreibung, Reproduktionsschritte, Betriebssystem-/Python-Version und das erwartete Sicherheitsrisiko an.
 
@@ -84,7 +82,7 @@ Bitte geben Sie eine genaue Problembeschreibung, Reproduktionsschritte, Betriebs
 - **Remote-Compute**: Bei `compute.prefer=mac` wird die vollständige Kopie der Eingabemedien-Datei per SCP an den konfigurierten SSH-Host gesendet. Jeder konfigurierte HF-Token wird ebenfalls in einer temporären Datei übertragen. Das isolierte Remote-Arbeitsverzeichnis wird im `finally`-Block best-effort bereinigt; der Erfolg wird nicht geprüft.
 - **Produktions-Gate**: Optionale Cloud-Workflows unter `production/` erfordern eine explizite Rechte-, Einverständnis- und Lizenzprüfung vor jedem Upload.
 
-### Reaktionszeiten & SLA-Zusagen
+### Reaktionszeiten & SLA-Ziele
 
 - **Erstreaktion**: Innerhalb von 48 Stunden zur Eingangsbestätigung eingereichter Meldungen.
 - **Technische Triage**: Innerhalb von 5 Werktagen mit Schweregrad-Einstufung und Bestätigung.

@@ -2,20 +2,16 @@
 
 <p align="center">
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/version-0.3.0-blue" alt="Version 0.3.0"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen" alt="CI-Status"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/tests-95%20passed%20%7C%20100%25%20green-brightgreen" alt="Tests bestanden"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.10+"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/plattformen-Windows%20%7C%20Linux%20%7C%20macOS-blue" alt="Plattformen"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/datenschutz-Local--First--als--Standard-success" alt="Datenschutz: Local-First im Standardmodus; optionales SSH-STT"></a>
   <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/sicherheit-RunAsInvoker%20%7C%20Non--Elevation-success" alt="Sicherheit: Keine Elevation"></a>
-  <a href="https://github.com/open201miles/ai-media-editor/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/sicherheits--SLA-48h%20Reaktion%20%7C%205d%20Triage-blue" alt="Sicherheits-SLA"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/badge/code%20style-ruff-black" alt="Code-Stil: Ruff"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-informational" alt="Ökosystem: ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blueviolet" alt="Dachorganisation: open-bricks"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/LLM--Ready-llms.txt-orange" alt="LLM Bereit"></a>
   <a href="THIRD_PARTY_LICENSES.txt"><img src="https://img.shields.io/badge/SBOM-Level%201%20Text%20Companion-blue" alt="Level 1 SBOM Text"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/urheber-NOTICE-blue" alt="Urheber: NOTICE"></a>
-  <a href="https://github.com/open201miles/ai-media-editor"><img src="https://img.shields.io/badge/last--checked-2026--09--30-blue" alt="Zuletzt geprüft"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lizenz-MIT-blue" alt="Lizenz: MIT"></a>
 </p>
 
@@ -33,8 +29,8 @@
 | 01 | [Hauptfunktionen](#hauptfunktionen) | Orchestrator-Funktionen, lokales STT-Routing und Agenten-Toolstack |
 | 02 | [Systemarchitektur-Ablaufdiagramm](#systemarchitektur-ablaufdiagramm) | 5-Ebenen-Systemtopologie von der Medienaufnahme bis zum deterministischen Export |
 | 03 | [End-to-End Ausführungs-Sequenz](#end-to-end-ausführungs-sequenz) | Sequenzdiagramm zu Preflight, STT, Frame-Kontaktbögen und Schnittausführung |
-| 04 | [Zielgruppen & Auffindbarkeit](#marketing--zielgruppen) | 4 Kern-Zielgruppenprofile (`[PERSONA-01]`–`[PERSONA-04]`) und High-Intent-Suchbegriffe |
-| 05 | [Vergleichsmatrix gegenüber Alternativen](#vergleichsmatrix-gegenueber-alternativen) | 10-Dimensionen-Vergleichsmatrix gegenüber Cloud-SaaS, NLEs, CLI und gehosteten APIs |
+| 04 | [Zielgruppen & Auffindbarkeit](#marketing--zielgruppen) | 4 Kern-Zielgruppenprofile (`[PERSONA-01]`–`[PERSONA-04]`) |
+| 05 | [Eigenschaften im Überblick](#vergleichsmatrix-gegenueber-alternativen) | 10 Dimensionen |
 | 06 | [Die 8 Anwendungsfälle](#die-8-anwendungsfälle) | Detaillierte Übersicht der Audio-, Video-, Explainer- und Werbeclip-Workflows |
 | 07 | [Erste Schritte & Einrichtung](#erste-schritte--einrichtung) | Voraussetzungen, `<TOOLS_ROOT>`-Konfiguration und Initialisierung |
 | 08 | [CLI-Referenz & Befehle](#cli-referenz--befehle) | Befehle für `doctor`, `modes`, `prepare` und `frames` im Überblick |
@@ -151,47 +147,39 @@ sequenceDiagram
 - **Profil:** Software-Entwickler, die Multi-Agenten-Pipelines (Claude Code, Gemini/Antigravity, Codex CLI, Kimi Code) für autonome Medienproduktion steuern.
 - **Problem:** Proprietäre Cloud-STT-Dienste setzen API-Ratenlimits, erzwingen fehleranfällige Browser-Automationen und leiten vertrauliche, unveröffentlichte Medien an externe Server weiter.
 - **Lösung:** Reine CLI-Orchestrierung mit deterministischer Scribe-JSON-Schemagenerierung, Pausenschnitt-Kandidaten und visuellen Kontaktbögen direkt für Multimodal-LLMs.
-- **High-Intent-Suchbegriff:** `"agent driven video editor with local transcription"`
 
 ### [PERSONA-02] Local-First Podcaster & Content-Produzenten
 - **Profil:** Unabhängige Podcaster, Interviewer und Video-Creators mit regelmäßigen Veröffentlichungen.
 - **Problem:** Hohe monatliche Abo-Kosten für Cloud-SaaS-Editoren (Descript, Riverside) und lange Uploadzeiten bei mehrstündigen Rohaufnahmen.
 - **Lösung:** faster-whisper-Transkription im lokalen Modus, sprechergetrennte Audio-Spuren, automatische Pausenbereinigung und prozedurale Vinyl-/Wellenform-Covervideos. Der Code erzwingt keinen Offline-Modus beim Laden der Modelle.
-- **High-Intent-Suchbegriff:** `"local first podcast editing AI agent workflow"`
 
 ### [PERSONA-03] KI-Video- & Motion-Graphics-Entwickler
 - **Profil:** Frontend-Entwickler und Motion-Designer, die visuelle Video-Assets programmatisch generieren möchten.
 - **Problem:** Klassische NLEs (Premiere, After Effects) bieten keine sauberen Code-Schnittstellen und können Animationen nicht direkt aus CSS-/HTML-Design-Tokens erzeugen.
 - **Lösung:** Direkte Hyperframes-Integration: Wandelt HTML/CSS/JavaScript-Komponenten in 60fps-MP4-Motion-Graphics um — mit unterdrückten Windows-Konsolenfenstern.
-- **High-Intent-Suchbegriff:** `"Hyperframes motion graphics podcast editor"`
 
 ### [PERSONA-04] Sicherheits-, Datenschutz- & Compliance-Verantwortliche
 - **Profil:** Datenschutz- und Compliance-Beauftragte in regulierten Branchen (Medizin, Recht, Finanzen).
 - **Problem:** Organisationsrichtlinien oder vertragliche Vorgaben können die Übermittlung vertraulicher Aufnahmen an gehostete Transkriptionsdienste ausschließen.
 - **Lösung:** Lokales STT ist der Standard; bei Auswahl von `compute.prefer=mac` wird die vollständige Kopie der Eingabemedien-Datei an den konfigurierten SSH-Host gesendet. Der gewählte Modus sollte den Datenverarbeitungsanforderungen der Organisation entsprechen. Außerdem dokumentiert sind die unprivilegierte `RunAsInvoker`-Ausführung (`INV-RUNAS-02`), eine Level-1-SBOM und ein 48h-Sicherheits-SLA.
-- **High-Intent-Suchbegriff:** `"zero egress video transcription and cutting"`
 
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. Vergleichsmatrix gegenüber Alternativen
+## 5. Eigenschaften im Überblick
 
-Die folgende 10-Dimensionen-Matrix vergleicht `ai-media-editor` mit etablierten und konkurrierenden Ansätzen anhand dokumentierter Laufzeit-Invarianten, deren Geltungsbereich vom ausgewählten Betriebsmodus abhängt:
-
-| Dimension & Invariante | ai-media-editor | Cloud-SaaS (Descript / ElevenLabs) | Kommerzielle NLEs (Premiere / DaVinci) | Rohe CLI / Shell (FFmpeg) | Gehostete APIs (Whisper API / Google STT) |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **1. Local-First & modusabhängiger Datenfluss (`INV-LOCAL-01`)** | :white_check_mark: Local-First als Standard; optionales SSH-STT | :x: Zwingender Cloud-Upload | :warning: Lokal (proprietäre Telemetrie) | :white_check_mark: 100% Offline Lokal | :x: Externe Cloud-Verarbeitung |
-| **2. Unprivilegierte Ausführung (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` Standard | :warning: Browser / Hilfsanwendung | :warning: Admin-Installer / Hintergrunddienst | :white_check_mark: Standard-Benutzerrechte | :white_check_mark: API-Client-Ebene |
-| **3. Zerstörungsfreie Quellmedien (`INV-PREV-03`)** | :white_check_mark: `prepare` erhält das Original | :warning: Cloud-Medienduplikation | :white_check_mark: Zerstörungsfreie Projekte | :warning: Versehentliches Überschreiben | :white_check_mark: Quellmedien unverändert |
-| **4. Deterministische Synthese (`INV-DETERM-04`)** | :white_check_mark: Scribe-JSON & Seed-Score | :x: Stochastische Cloud-Änderungen | :warning: Komplexer Projektstatus | :warning: Unstrukturierte Ausgaben | :x: Schwankende Latenzen |
-| **5. Prüfung von Projektnamen (`INV-BOUNDARY-05`)** | :white_check_mark: Lexikalische Namensprüfung, keine Dateisystem-Sandbox | :warning: Gehosteter Cloud-Speicher | :warning: Beliebiges Dateisystem | :x: Keine Pfad-Validierung | :white_check_mark: Mandantengrenze |
-| **6. Konsolenfenster-Unterdrückung (`INV-SUBPROC-06`)** | :white_check_mark: `windowsHide` vorinstalliert | :heavy_minus_sign: N/A (Web-Oberfläche) | :heavy_minus_sign: N/A (Desktop-GUI) | :x: Aufflackernde Konsolenfenster | :heavy_minus_sign: N/A (HTTP-Aufrufe) |
-| **7. Plattformübergreifende Unterstützung (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux, macOS mit betriebssystemspezifischen Pfaden | :warning: Browser-abhängig | :x: Betriebssystem-Sonderwege | :white_check_mark: POSIX / Windows | :white_check_mark: Plattformunabhängig |
-| **8. Multi-Agenten-Synchronisation (`INV-SYNC-08`)** | :white_check_mark: Lock-Disziplin & sauberes Git | :x: Einzelnutzer-SaaS-Sitzung | :x: Einzelplatz-Projektsperren | :warning: Gleichzeitige Schreibkonflikte | :warning: Ratenbegrenzungen (Rate-Limits) |
-| **9. KI-Agenten-Lesbarkeit (`INV-DOCS-09`)** | :white_check_mark: Scribe-JSON, Kontaktbögen, `llms.txt` | :x: Geschlossenes Web-DOM | :x: Binäre Projektformate | :warning: Rohe Text-Logs | :warning: Reine Transkripte |
-| **10. Sicherheits-Reaktions-SLA (`INV-SLA-10`)** | :white_check_mark: 48h Reaktion / 5d Triage | :warning: Support-Ticketschlange | :warning: Quartalsweise Updates | :heavy_minus_sign: Ungepflegte Einzelskripte | :warning: Allgemeines Cloud-SLA |
-
-Detaillierte Marketing-Analyse, Suchbegriffe und Audit-Protokoll: [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
+| Dimension & Invariante | ai-media-editor |
+|---|:---:|
+| **1. Local-First & modusabhängiger Datenfluss (`INV-LOCAL-01`)** | :white_check_mark: Local-First als Standard; optionales SSH-STT |
+| **2. Unprivilegierte Ausführung (`INV-RUNAS-02`)** | :white_check_mark: `RunAsInvoker` Standard |
+| **3. Zerstörungsfreie Quellmedien (`INV-PREV-03`)** | :white_check_mark: `prepare` erhält das Original |
+| **4. Deterministische Synthese (`INV-DETERM-04`)** | :white_check_mark: Scribe-JSON & Seed-Score |
+| **5. Prüfung von Projektnamen (`INV-BOUNDARY-05`)** | :white_check_mark: Lexikalische Namensprüfung, keine Dateisystem-Sandbox |
+| **6. Konsolenfenster-Unterdrückung (`INV-SUBPROC-06`)** | :white_check_mark: `windowsHide` vorinstalliert |
+| **7. Plattformübergreifende Unterstützung (`INV-PARITY-07`)** | :white_check_mark: Windows, Linux, macOS mit betriebssystemspezifischen Pfaden |
+| **8. Multi-Agenten-Synchronisation (`INV-SYNC-08`)** | :white_check_mark: Lock-Disziplin & sauberes Git |
+| **9. KI-Agenten-Lesbarkeit (`INV-DOCS-09`)** | :white_check_mark: Scribe-JSON, Kontaktbögen, `llms.txt` |
+| **10. Sicherheits-Reaktions-SLA (`INV-SLA-10`)** | :white_check_mark: 48h Reaktion / 5d Triage |
 
 ---
 
@@ -317,10 +305,10 @@ Die Architektur dokumentiert 10 Laufzeit-Invarianten; das Verhalten hängt vom g
 
 - **Local-First-Verarbeitung**: Lokales STT ist der Standard, aber der Code erzwingt keinen Offline-Modus beim Laden der Modelle. Bei `compute.prefer=mac` wird die vollständige Kopie der Eingabemedien-Datei an den konfigurierten SSH-Host gesendet; ein konfigurierter HF-Token wird ebenfalls übertragen.
 - **Umgang mit sensiblen Medien**: `prepare` lässt die Originalaufnahme an ihrem Eingabepfad und kopiert sie nach `projects/<name>/`. Temporäres Audio kann im OS-Tempverzeichnis liegen. Im Remote-Modus liegt eine Arbeitskopie im konfigurierten SSH-`workdir`; die Bereinigung wird im `finally`-Block versucht, aber nicht verifiziert.
-- **Sicherheits-Reaktionsverpflichtung**:
+- **Angestrebte Sicherheits-Reaktionszeiten**:
   - **Erstprüfungs-SLA**: Innerhalb von 48 Stunden zur Bestätigung eingereichter Sicherheitsberichte.
   - **Technische Triage-SLA**: Innerhalb von 5 Werktagen mit Schweregrad-Einstufung.
-  - **Meldekanäle**: [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) oder direkte E-Mail an `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com` und `lukas@open-bricks.org`.
+  - **Meldekanäle**: [GitHub Security Advisories](https://github.com/open201miles/ai-media-editor/security/advisories) oder direkte E-Mail an `kontakt@lukas-geiger-ai.de`.
   - Ausführliche Richtlinie: [`SECURITY.md`](SECURITY.md).
 
 ---
@@ -380,19 +368,6 @@ Hyperframes und Node-Subprozesse laufen über `ai_media_editor/tools/hf.cmd` und
 
 LLM-Crawler, Code-Assistenten und automatisierte Indizierungs-Agenten können den Kontext des Repositories direkt über [`llms.txt`](llms.txt) einlesen.
 
-Wichtige Suchbegriffe:
-```text
-open201miles/ai-media-editor
-local AI media editor video podcast transcription
-agent driven video editor with local transcription
-Claude Code video podcast editor Hyperframes
-faster-whisper WhisperX Scribe JSON video-use
-transcript based video cutting local first
-Hyperframes motion graphics podcast editor
-offline procedural music synthesis storyline numpy
-zero egress video transcription and cutting
-```
-
 ---
 
 <a id="sec-15"></a><a id="repository-structure"></a><a id="repository-struktur"></a><a id="15-repository-structure"></a>
@@ -430,7 +405,6 @@ ai-media-editor/                  (Code/Doku/Projekte)
 │   └── test_metadata.py          ← Automatisierte Vertragstests für Manifeste & Auffindbarkeit
 ├── SECURITY.md                   ← Sicherheitsrichtlinie und Meldewege
 ├── THIRD_PARTY_LICENSES.md       ← Level 1 SBOM und Drittanbieter-Lizenzinventar
-├── MARKETING-LOG.txt             ← Auffindbarkeit, Personas, Vergleichsmatrix & Architektur-Audit
 └── projects/<name>/edit/         ← Pro Projekt: Transkripte, gepackte Takes (gitignored)
 
 <TOOLS_ROOT>/                     (KEIN Cloud-Ordner — venv/Tools)
